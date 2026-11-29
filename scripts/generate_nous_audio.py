@@ -136,9 +136,39 @@ def generate_ambient_pad(duration_sec, sample_rate=24000):
     pad = pad / (np.max(np.abs(pad)) + 1e-6) * 0.08
     return pad
 
-async def create_voice_track(text, tmp_path):
-    comm = edge_tts.Communicate(text, "it-IT-DiegoNeural", rate="-10%", pitch="-4Hz")
-    await comm.save(tmp_path)
+ELEVENLABS_API_KEY = os.environ.get("ELEVENLABS_API_KEY", "sk_af46f0e421b18e06a63031886d6c2fac9ed6681dccf2cec6")
+# George: voce maschile calda, matura, profonda, narrativa da meditazione
+VOICE_ID = "JBFqnCBsd6RMkjVDRZzb"
+
+def create_voice_track(text, tmp_path):
+    import urllib.request
+    import json
+    
+    url = f"https://api.elevenlabs.io/v1/text-to-speech/{VOICE_ID}"
+    payload = {
+        "text": text.strip(),
+        "model_id": "eleven_multilingual_v2",
+        "voice_settings": {
+            "stability": 0.82,          # Massima stabilità e calma
+            "similarity_boost": 0.82,   # Fedeltà del timbro caldo e profondo
+            "style": 0.05,             # Tono calmo, privo di enfasi teatrale o agitazione
+            "use_speaker_boost": True
+        }
+    }
+    req = urllib.request.Request(
+        url,
+        data=json.dumps(payload).encode("utf-8"),
+        headers={
+            "xi-api-key": ELEVENLABS_API_KEY,
+            "Content-Type": "application/json",
+            "Accept": "audio/mpeg"
+        }
+    )
+    with urllib.request.urlopen(req) as resp:
+        data = resp.read()
+        with open(tmp_path, "wb") as f:
+            f.write(data)
+    print(f"🎙️ Generata traccia vocale ElevenLabs: {len(data)} bytes")
 
 def mix_voice_and_music(voice_path, output_path):
     container = av.open(voice_path)
@@ -193,23 +223,23 @@ def mix_voice_and_music(voice_path, output_path):
     out_container.close()
     print(f"✅ Creato con successo: {output_path} ({duration_sec:.1f} secondi)")
 
-async def main():
+def main():
     tmp_a = os.path.join(ROOT_DIR, "scratch", "voice_a_raw.mp3")
     tmp_b = os.path.join(ROOT_DIR, "scratch", "voice_b_raw.mp3")
     out_a = os.path.join(PUBLIC_AUDIO_DIR, "nous_seduta_a.mp3")
     out_b = os.path.join(PUBLIC_AUDIO_DIR, "nous_seduta_b.mp3")
     
-    print("🎙️ Generazione voce NOUS Seduta A...")
-    await create_voice_track(TEXT_SEDUTA_A, tmp_a)
+    print("🎙️ Generazione voce umana realistica NOUS (ElevenLabs) Seduta A...")
+    create_voice_track(TEXT_SEDUTA_A, tmp_a)
     print("🎵 Missaggio Voce + Musica Soave Ambient Seduta A...")
     mix_voice_and_music(tmp_a, out_a)
     
-    print("🎙️ Generazione voce NOUS Seduta B...")
-    await create_voice_track(TEXT_SEDUTA_B, tmp_b)
+    print("🎙️ Generazione voce umana realistica NOUS (ElevenLabs) Seduta B...")
+    create_voice_track(TEXT_SEDUTA_B, tmp_b)
     print("🎵 Missaggio Voce + Musica Soave Ambient Seduta B...")
     mix_voice_and_music(tmp_b, out_b)
     
-    print("✨ Tutti i file audio di NOUS sono pronti e sincronizzati!")
+    print("✨ Tutti i file audio di NOUS con ElevenLabs sono pronti e sincronizzati!")
 
 if __name__ == "__main__":
-    asyncio.run(main())
+    main()
