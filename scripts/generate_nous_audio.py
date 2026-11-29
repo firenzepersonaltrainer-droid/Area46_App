@@ -132,8 +132,8 @@ def generate_ambient_pad(duration_sec, sample_rate=24000):
     pad[:fi] *= np.linspace(0, 1, fi)
     pad[-fo:] *= np.linspace(1, 0, fo)
     
-    # Normalizza a livello soave (-20dB rispetto alla voce)
-    pad = pad / (np.max(np.abs(pad)) + 1e-6) * 0.12
+    # Normalizza a livello soave di sottofondo (circa -20dB rispetto alla voce principale)
+    pad = pad / (np.max(np.abs(pad)) + 1e-6) * 0.08
     return pad
 
 async def create_voice_track(text, tmp_path):
@@ -147,7 +147,8 @@ def mix_voice_and_music(voice_path, output_path):
         frames.append(frame.to_ndarray())
     container.close()
     
-    voice_audio = np.concatenate(frames, axis=1)[0] # mono 1D array
+    # La traccia vocale decodificata da PyAV è già in formato float32 compreso tra -1.0 e 1.0
+    voice_audio = np.concatenate(frames, axis=1)[0].astype(np.float32) # mono 1D array
     sample_rate = 24000
     total_samples = len(voice_audio)
     duration_sec = total_samples / sample_rate + 3.0 # 3 secondi di coda musicale rilassante
@@ -155,9 +156,14 @@ def mix_voice_and_music(voice_path, output_path):
     pad_samples = int(duration_sec * sample_rate)
     music_pad = generate_ambient_pad(duration_sec, sample_rate)
     
-    # Prepara array combinato
+    # Normalizza la voce per averla nitida, calda e chiara (picco a 0.85)
+    max_voice = np.max(np.abs(voice_audio))
+    if max_voice > 0.01:
+        voice_audio = (voice_audio / max_voice) * 0.85
+    
+    # Prepara array combinato con la voce che sovrasta chiaramente la musica
     padded_voice = np.zeros(pad_samples, dtype=np.float32)
-    padded_voice[:total_samples] = voice_audio.astype(np.float32) / 32768.0
+    padded_voice[:total_samples] = voice_audio
     
     mixed = padded_voice + music_pad[:pad_samples]
     max_val = np.max(np.abs(mixed))
