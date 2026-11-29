@@ -10,135 +10,145 @@ PUBLIC_AUDIO_DIR = os.path.join(ROOT_DIR, "public", "audio")
 os.makedirs(PUBLIC_AUDIO_DIR, exist_ok=True)
 
 TEXT_SEDUTA_A = """
-Benvenuto in questa fase finale di ascolto somatico guidata da Nous.
-L'allenamento attivo si è concluso. Ora inizia il lavoro più profondo: insegnare al tuo sistema nervoso ad assorbire il carico e a tornare spontaneamente al suo stato di equilibrio naturale.
+Benvenuto... in questa fase finale di ascolto somatico... guidata da Nous.
 
-Sdraiati a terra, supino sul tappetino.
-Se hai a disposizione un box o una panca, appoggia i polpacci con le ginocchia flesse a novanta gradi, per scaricare totalmente la colonna e il bacino. Altrimenti tieni le ginocchia piegate con i piedi a terra.
-Chiudi gli occhi. Lascia cadere le braccia lungo i fianchi, oppure appoggia una mano sullo sterno e l'altra sull'addome.
+L'allenamento attivo si è concluso. Ora inizia il lavoro più profondo... insegnare al tuo sistema nervoso ad assorbire il carico... e a tornare spontaneamente al suo stato di equilibrio naturale.
 
-Porta ora l'attenzione al contatto del corpo con il pavimento.
-Senti l'appoggio del sacro, la larghezza delle scapole, il retro della nuca.
+Sdraiati a terra... supino sul tappetino.
+
+Se hai a disposizione un box o una panca... appoggia delicatamente i polpacci con le ginocchia flesse a novanta gradi... per scaricare totalmente la colonna e il bacino. Altrimenti tieni le ginocchia piegate... con i piedi a terra.
+
+Chiudi gli occhi...
+
+Lascia cadere le braccia lungo i fianchi... oppure appoggia una mano sullo sterno... e l'altra sull'addome.
+
+Porta ora l'attenzione... al contatto del tuo corpo con il pavimento.
+
+Senti l'appoggio del sacro... la larghezza delle scapole... il retro della nuca...
+
 Dove avverti tensione? Dove senti spazio e leggerezza?
-Non cercare di correggere nulla con la forza. Limitati a notarlo.
 
-Iniziamo ora la respirazione decompressiva tridimensionale, a ritmo uno a due.
-Inspira lentamente dal naso per quattro secondi:
+Non cercare di correggere nulla con la forza... limitati a notarlo.
+
+Iniziamo ora la respirazione decompressiva tridimensionale... a ritmo uno a due.
+
+Inspira lentamente dal naso... per quattro secondi:
 Uno... due... tre... quattro.
-Senti l'aria che non si limita a sollevare il petto, ma espande le costole lateralmente e scende verso il bacino a trecentosessanta gradi.
-Trattieni un breve istante di quiete...
-Ed espira morbido dalla bocca, per otto secondi:
-Uno... due... tre... quattro... cinque... sei... sette... otto.
-Svuota completamente l'aria, fino in fondo.
 
-Ancora insieme.
-Inspira dal naso, ampio e profondo:
+Senti l'aria che non si limita a sollevare il petto... ma espande le costole lateralmente... e scende verso il bacino... a trecentosessanta gradi.
+
+Trattieni... un breve istante di quiete...
+
+Ed espira morbido dalla bocca... per otto secondi:
+Uno... due... tre... quattro... cinque... sei... sette... otto...
+Svuota completamente l'aria... fino in fondo.
+
+Ancora insieme...
+
+Inspira dal naso... ampio e profondo:
 Uno... due... tre... quattro.
-E rilascia lentamente, come un sospiro senza fretta:
-Uno... due... tre... quattro... cinque... sei... sette... otto.
-Ad ogni espirazione prolungata, percepisci il corpo diventare più pesante e affondare nel tappetino di un millimetro in più.
 
-Porta l'attenzione al viso e alla mandibola.
-I tuoi denti si toccano? Se si toccano, schiudili leggermente.
-Lascia cadere la lingua sul fondo della bocca. Ammorbidisci la fronte e lo spazio tra le sopracciglia.
-Le tue spalle non devono più sostenere nulla: lasciale scendere, lontane dalle orecchie.
+E rilascia lentamente... come un sospiro senza fretta:
+Uno... due... tre... quattro... cinque... sei... sette... otto...
 
-Ascolta ora il battito del tuo cuore.
+Ad ogni espirazione prolungata... percepisci il corpo diventare più pesante... e affondare nel tappetino... di un millimetro in più.
+
+Porta l'attenzione al viso... e alla mandibola.
+I tuoi denti si toccano? Se si toccano... schiudili leggermente.
+Lascia cadere la lingua sul fondo della bocca... ammorbidisci la fronte... e lo spazio tra le sopracciglia.
+
+Le tue spalle non devono più sostenere nulla... lasciale scendere... lontane dalle orecchie.
+
+Ascolta ora... il battito del tuo cuore.
 Non provare a controllarlo.
-Senti come il prolungarsi dell'espirazione invia un segnale chiaro al nervo vago:
-il corpo è al sicuro. La fatica è terminata. L'energia torna al centro.
 
-Continua per qualche altro respiro a questo ritmo naturale.
-Goditi questa sensazione di decompressione e spazio interno.
-Quando ti senti pronto, muovi lentamente le dita delle mani e dei piedi, riapri gli occhi con calma e riprenditi il tuo tempo.
+Senti come il prolungarsi dell'espirazione invia un segnale chiaro al nervo vago:
+il corpo è al sicuro... la fatica è terminata... l'energia torna al centro.
+
+Continua per qualche altro respiro a questo ritmo naturale...
+Goditi questa sensazione di decompressione... e spazio interno.
+
+Quando ti senti pronto... muovi lentamente le dita delle mani e dei piedi... riapri gli occhi con calma... e riprenditi il tuo tempo.
+
 Ottimo lavoro.
 """
 
 TEXT_SEDUTA_B = """
-Benvenuto in questo spazio di integrazione somatica di Nous.
-Hai completato la sequenza dinamica con clubbell, bat e flussi coordinativi. Ora diamo al cervello il tempo di memorizzare la facilità del gesto attraverso la calma.
+Benvenuto... in questo spazio di integrazione somatica di Nous.
 
-Mettiti comodo. Puoi sederti a gambe incrociate con la schiena morbidamente appoggiata alla parete, oppure sdraiarti sul tappetino con un piccolo cuscino o un asciugamano sotto la nuca.
-Chiudi gli occhi.
-Lascia che le spalle scendano verso il basso, morbide, senza alcuna rigidità.
+L'allenamento dinamico si è concluso. Ora diamo al sistema nervoso il tempo di memorizzare la facilità del gesto... attraverso la calma.
 
-Iniziamo con cinque cicli di Sospiro Fisiologico: il reset naturale più rapido per disattivare lo stato di allarme del sistema nervoso autonomo.
-Insieme:
-Fai una prima inspirazione dal naso...
-E senza espirare, prendi un secondo piccolo sorso d'aria per riaprire gli alveoli più profondi...
-Ora lascia andare tutto dalla bocca con un lungo sospiro liberatorio...
-(Pausa)
-Di nuovo:
+Sdraiati a terra... oppure siediti comodo con la schiena alla parete. Chiudi gli occhi... e lascia cadere le spalle... morbide... senza alcuna rigidità.
+
+Iniziamo con cinque respiri di Sospiro Fisiologico: il reset naturale più rapido per disattivare lo stato di allarme.
+
+Insieme...
 Inspira dal naso...
-Altro piccolo rabbocco d'aria...
-Ed espira lento e prolungato dalla bocca, svuotando tutto.
-(Pausa)
-Terza volta:
+Altro piccolo sorso d'aria in cima...
+Ed espira lento e prolungato dalla bocca... lasciando andare ogni residuo di fatica...
+
+Di nuovo...
 Inspira...
-Rabbocca...
-Ed espira morbido... lasciando andare ogni residuo di fatica.
-(Pausa)
-Ancora una volta:
-Inspira dal naso...
 Rabbocca in cima...
-Ed espira a fondo... senti il torace che si decomprime completamente.
-Ultima volta:
-Inspira profondo...
+Ed espira morbido e profondo... svuotando tutto...
+
+Ancora...
+Inspira dal naso...
 Piccolo sorso d'aria...
-Ed espira... fino a svuotarti del tutto.
+Ed espira a fondo... senti il torace che si decomprime completamente...
 
-Meraviglioso. Ora il tuo sistema nervoso è pronto per il ritmo del Box Breathing, la respirazione quadrata a quattro tempi per stabilizzare la concentrazione e la quiete.
+Ultima volta...
+Inspira profondo...
+Rabbocca...
+Ed espira lungo... fino a svuotarti del tutto...
 
-Inspira dal naso contando:
-Uno... due... tre... quattro.
-Trattieni l'aria a polmoni pieni, con il corpo rilassato:
-Uno... due... tre... quattro.
-Espira morbido dal naso:
-Uno... due... tre... quattro.
-Resta nel vuoto polmonare, in pace assoluta:
-Uno... due... tre... quattro.
+Meraviglioso. Ora passiamo al Box Breathing... la respirazione quadrata per stabilizzare la quiete:
 
-Ripetiamo:
+Inspira: uno... due... tre... quattro.
+Trattieni: uno... due... tre... quattro.
+Espira: uno... due... tre... quattro.
+Resta nel vuoto: uno... due... tre... quattro.
+
+Ripetiamo insieme:
 Inspira: uno... due... tre... quattro.
 Trattieni: uno... due... tre... quattro.
 Espira: uno... due... tre... quattro.
 Vuoto: uno... due... tre... quattro.
 
 Senti come la mente diventa limpida e ferma.
-Il ritmo del respiro ha preso il comando, trasformando lo sforzo muscolare in stabilità, radicamento e lucidità.
-Rimani in questo ascolto per tutto il tempo che desideri.
-Hai lavorato con intelligenza e rispetto per il tuo corpo.
+Rimani in questo ascolto... Hai lavorato con rispetto per il tuo corpo.
 """
 
-def generate_ambient_pad(duration_sec, sample_rate=24000):
+def generate_ambient_pad(duration_sec, sample_rate=44100):
     t = np.linspace(0, duration_sec, int(sample_rate * duration_sec), endpoint=False)
-    # Calda armonia a 432 Hz: radici D2 (72 Hz), A2 (108 Hz), D3 (144 Hz), F#3 (180 Hz), A3 (216 Hz)
-    freqs = [72.0, 108.0, 144.0, 180.0, 216.0, 324.0]
-    weights = [0.28, 0.22, 0.20, 0.16, 0.10, 0.04]
-    pad = np.zeros_like(t)
-    for f, w in zip(freqs, weights):
-        osc1 = np.sin(2 * np.pi * f * t)
-        osc2 = np.sin(2 * np.pi * (f + 0.3) * t + 0.5)
-        osc3 = np.sin(2 * np.pi * (f - 0.3) * t + 1.2)
-        pad += w * (0.5 * osc1 + 0.25 * osc2 + 0.25 * osc3)
+    # Calda musica meditativa a 432 Hz:
+    # Armonia rilassante con campane tibetane e drone sonoro
+    # Frequenze armoniche: 108Hz, 135Hz, 216Hz, 270Hz, 432Hz
+    f_list = [108.0, 135.0, 216.0, 270.0, 432.0]
+    weights = [0.38, 0.24, 0.20, 0.12, 0.06]
+    music = np.zeros_like(t)
+    for f, w in zip(f_list, weights):
+        # Battimento lento onde theta (0.2 Hz)
+        osc = np.sin(2 * np.pi * f * t) * 0.65 + np.sin(2 * np.pi * (f + 0.2) * t + 0.4) * 0.35
+        music += w * osc
+        
+    # Respiro lento e profondo a 10 secondi
+    breath_cycle = 0.72 + 0.28 * np.sin(2 * np.pi * (1.0 / 10.0) * t - np.pi / 2)
+    music *= breath_cycle
     
-    # Onda di respiro LFO lento (ciclo di 14 secondi)
-    lfo = 0.65 + 0.35 * np.sin(2 * np.pi * (1.0 / 14.0) * t - np.pi / 2)
-    pad = pad * lfo
+    # Fade in 5s e fade out 6s
+    fi = int(sample_rate * 5.0)
+    fo = int(sample_rate * 6.0)
+    music[:fi] *= np.linspace(0, 1, fi)
+    music[-fo:] *= np.linspace(1, 0, fo)
     
-    # Fade in di 4 secondi e fade out di 5 secondi
-    fi = int(sample_rate * 4.0)
-    fo = int(sample_rate * 5.0)
-    pad[:fi] *= np.linspace(0, 1, fi)
-    pad[-fo:] *= np.linspace(1, 0, fo)
-    
-    # Normalizza a livello soave di sottofondo (circa -20dB rispetto alla voce principale)
-    pad = pad / (np.max(np.abs(pad)) + 1e-6) * 0.08
-    return pad
+    # Livello musicale chiaramente udibile, caldo e avvolgente
+    music = (music / (np.max(np.abs(music)) + 1e-6)) * 0.24
+    return music
 
 ELEVENLABS_API_KEY = os.environ.get("ELEVENLABS_API_KEY", "sk_af46f0e421b18e06a63031886d6c2fac9ed6681dccf2cec6")
-# George: voce maschile calda, matura, profonda, narrativa da meditazione
-VOICE_ID = "JBFqnCBsd6RMkjVDRZzb"
+# Brian: voce calda, rotonda, morbida e profonda
+VOICE_ID = "nPczCjzI2devNBz1zQrb"
 
 def create_voice_track(text, tmp_path):
     import urllib.request
@@ -149,9 +159,9 @@ def create_voice_track(text, tmp_path):
         "text": text.strip(),
         "model_id": "eleven_multilingual_v2",
         "voice_settings": {
-            "stability": 0.82,          # Massima stabilità e calma
-            "similarity_boost": 0.82,   # Fedeltà del timbro caldo e profondo
-            "style": 0.05,             # Tono calmo, privo di enfasi teatrale o agitazione
+            "stability": 0.90,          # Altissima stabilità: voce rotonda, controllata e mai concitata
+            "similarity_boost": 0.78,   # Calore e risonanza organica profonda
+            "style": 0.0,              # Parlata distesa da meditazione, zero teatralità
             "use_speaker_boost": True
         }
     }
