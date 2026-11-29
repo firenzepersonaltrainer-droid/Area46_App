@@ -180,21 +180,45 @@ def create_voice_track(text, tmp_path):
             f.write(data)
     print(f"🎙️ Generata traccia vocale ElevenLabs: {len(data)} bytes")
 
-def mix_voice_and_music(voice_path, output_path):
-    container = av.open(voice_path)
-    in_stream = container.streams.audio[0]
-    sample_rate = in_stream.rate or 44100  # Rilevamento dinamico automatico: zero assunzioni sul sample rate!
-    
-    frames = []
-    for frame in container.decode(audio=0):
-        frames.append(frame.to_ndarray())
+def dilate_voice_with_pauses(raw_path, custom_pauses):
+    container = av.open(raw_path)
+    rate = container.streams.audio[0].rate
+    audio = np.concatenate([f.to_ndarray() for f in container.decode(audio=0)], axis=1)[0].astype(np.float32)
     container.close()
-    
-    # La traccia vocale decodificata da PyAV è già in formato float32 compreso tra -1.0 e 1.0
-    voice_audio = np.concatenate(frames, axis=1)[0].astype(np.float32) # mono 1D array
+
+    hop = int(rate * 0.05)
+    win = int(rate * 0.10)
+    energies = np.array([np.sqrt(np.mean(audio[i:i+win]**2)) for i in range(0, len(audio) - win, hop)])
+    sil_mask = energies < 0.02
+
+    cuts = [0]
+    i = 0
+    while i < len(sil_mask):
+        if sil_mask[i]:
+            start = i
+            while i < len(sil_mask) and sil_mask[i]:
+                i += 1
+            dur = (i - start) * 0.05
+            if dur >= 0.35:
+                mid_sample = int(((start + i) / 2) * hop)
+                cuts.append(mid_sample)
+        else:
+            i += 1
+    cuts.append(len(audio))
+
+    dilated_pieces = []
+    for idx in range(len(cuts)-1):
+        s = cuts[idx]
+        e = cuts[idx+1]
+        dilated_pieces.append(audio[s:e])
+        pause_sec = custom_pauses.get(idx, 2.5)
+        dilated_pieces.append(np.zeros(int(pause_sec * rate), dtype=np.float32))
+
+    return np.concatenate(dilated_pieces), rate
+
+def mix_voice_array_and_music(voice_audio, sample_rate, output_path):
     total_samples = len(voice_audio)
-    duration_sec = total_samples / sample_rate + 3.0 # 3 secondi di coda musicale rilassante
-    
+    duration_sec = total_samples / sample_rate + 6.0 # 6 secondi di coda musicale rilassante finale
     pad_samples = int(duration_sec * sample_rate)
     music_pad = generate_ambient_pad(duration_sec, sample_rate)
     
@@ -203,10 +227,10 @@ def mix_voice_and_music(voice_path, output_path):
     if max_voice > 0.01:
         voice_audio = (voice_audio / max_voice) * 0.85
     
-    # Prepara array combinato con la voce che sovrasta chiaramente la musica
     padded_voice = np.zeros(pad_samples, dtype=np.float32)
     padded_voice[:total_samples] = voice_audio
     
+    # Missaggio voce + musica meditativa a 432 Hz
     mixed = padded_voice + music_pad[:pad_samples]
     max_val = np.max(np.abs(mixed))
     if max_val > 0.95:
@@ -219,7 +243,6 @@ def mix_voice_and_music(voice_path, output_path):
     out_stream = out_container.add_stream("mp3", rate=sample_rate)
     out_stream.bit_rate = 192000
     
-    # Scrivi a blocchi di 2048 campioni
     block_size = 2048
     for i in range(0, len(out_int16), block_size):
         chunk = out_int16[i:i + block_size]
@@ -233,7 +256,7 @@ def mix_voice_and_music(voice_path, output_path):
     for packet in out_stream.encode(None):
         out_container.mux(packet)
     out_container.close()
-    print(f"✅ Creato con successo: {output_path} ({duration_sec:.1f} secondi)")
+    print(f"✅ Creato con successo: {output_path} ({duration_sec:.1f} secondi, {duration_sec/60:.1f} minuti)")
 
 def main():
     tmp_a = os.path.join(ROOT_DIR, "scratch", "voice_a_raw.mp3")
@@ -241,17 +264,65 @@ def main():
     out_a = os.path.join(PUBLIC_AUDIO_DIR, "nous_seduta_a.mp3")
     out_b = os.path.join(PUBLIC_AUDIO_DIR, "nous_seduta_b.mp3")
     
-    print("🎙️ Generazione voce umana realistica NOUS (ElevenLabs) Seduta A...")
-    create_voice_track(TEXT_SEDUTA_A, tmp_a)
-    print("🎵 Missaggio Voce + Musica Soave Ambient Seduta A...")
-    mix_voice_and_music(tmp_a, out_a)
-    
-    print("🎙️ Generazione voce umana realistica NOUS (ElevenLabs) Seduta B...")
-    create_voice_track(TEXT_SEDUTA_B, tmp_b)
-    print("🎵 Missaggio Voce + Musica Soave Ambient Seduta B...")
-    mix_voice_and_music(tmp_b, out_b)
-    
-    print("✨ Tutti i file audio di NOUS con ElevenLabs sono pronti e sincronizzati!")
+    # Timeline temporale reale con pause biologiche (Seduta A)
+    pauses_a = {
+        2: 4.0,   # dopo Benvenuto
+        6: 5.0,   # dopo introduzione
+        9: 8.0,   # 'sdraiati a terra supino' -> 8s per sdraiarsi e trovare la posizione
+        16: 6.0,  # 'chiudi gli occhi' -> 6s di quiete
+        20: 7.0,  # 'lascia cadere le braccia' -> 7s
+        27: 10.0, # 'contatto col pavimento' -> 10s per sentire sacro, scapole, nuca
+        31: 8.0,  # 'dove avverti tensione? limitati a notarlo' -> 8s
+        35: 4.0,  # 'Iniziamo la respirazione decompressiva'
+        36: 5.0,  # 'Inspira per 4 secondi: 1..2..3..4' -> tempo reale per inspirare
+        40: 3.0,  # 'Trattieni un breve istante' -> apnea piena
+        43: 9.0,  # 'Espira morbido per 8 secondi: 1..8' -> 9s reali per svuotare l'aria!
+        46: 4.0,  # 'Ancora insieme'
+        49: 5.0,  # 'Inspira dal naso 4 secondi' -> tempo reale per inspirare
+        52: 9.0,  # 'E rilascia per 8 secondi' -> 9s reali per svuotare l'aria!
+        55: 7.0,  # 'percepisci il corpo affondare nel tappetino' -> 7s
+        58: 9.0,  # 'Porta l'attenzione al viso e alla mandibola' -> 9s per schiudere i denti e rilassare la lingua
+        61: 14.0, # 'Le tue spalle non devono più sostenere nulla: lasciale scendere!' -> 14s reali per rilasciare le spalle!
+        65: 16.0, # 'Ascolta il battito del tuo cuore... il corpo è al sicuro' -> 16s reali di contemplazione e silenzio
+        75: 16.0, # 'Goditi questa sensazione di spazio interno' -> 16s reali
+        80: 8.0,  # 'Quando ti senti pronto muovi le dita...' -> 8s per risvegliarsi
+        87: 16.0  # Finale musicale a 432Hz in dissolvenza
+    }
+
+    # Timeline temporale reale con pause biologiche (Seduta B)
+    pauses_b = {
+        1: 4.0,   # Benvenuto...
+        4: 6.0,   # L'allenamento dinamico si è concluso... attraverso la calma
+        7: 9.0,   # Sdraiati a terra o siediti comodo... chiudi gli occhi, spalle morbide
+        11: 4.0,  # Reset sospiro fisiologico... Insieme:
+        14: 7.0,  # 1° sospiro: inspira + rabbocca + espira lento dalla bocca (7s reali di espirazione)
+        18: 7.0,  # 2° sospiro: di nuovo, inspira, rabbocca, espira morbido
+        22: 7.0,  # 3° sospiro: espira a fondo
+        26: 8.0,  # 4° sospiro: espira lungo fino a svuotarti del tutto
+        30: 5.0,  # Box breathing introduzione
+        # 1° ciclo box breathing a tempi reali:
+        33: 4.5,  # Inspira 1 2 3 4 -> 4.5s reali di inspirazione
+        35: 4.5,  # Trattieni 1 2 3 4 -> 4.5s reali di apnea piena
+        37: 4.5,  # Espira 1 2 3 4 -> 4.5s reali di espirazione
+        39: 4.5,  # Vuoto 1 2 3 4 -> 4.5s reali di apnea vuota
+        # 2° ciclo box breathing a tempi reali:
+        42: 4.5,  # Inspira 4.5s reali
+        44: 4.5,  # Trattieni 4.5s reali
+        46: 4.5,  # Espira 4.5s reali
+        48: 4.5,  # Vuoto 4.5s reali
+        51: 16.0, # Senti come la mente diventa limpida e ferma... 16s di silenzio e musica avvolgente
+        55: 16.0  # Finale musicale distensivo
+    }
+
+    print("🎵 Applicazione timeline biologica e dilatazione pause Seduta A...")
+    voice_a, rate_a = dilate_voice_with_pauses(tmp_a, pauses_a)
+    mix_voice_array_and_music(voice_a, rate_a, out_a)
+
+    print("🎵 Applicazione timeline biologica e dilatazione pause Seduta B...")
+    voice_b, rate_b = dilate_voice_with_pauses(tmp_b, pauses_b)
+    mix_voice_array_and_music(voice_b, rate_b, out_b)
+
+    print("✨ Tutte le tracce somatico-meditative con pause reali e musica a 432 Hz sono pronte!")
 
 if __name__ == "__main__":
     main()
