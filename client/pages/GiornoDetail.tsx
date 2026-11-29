@@ -24,6 +24,7 @@ import {
   Lightbulb,
   ArrowLeft,
   Mic,
+  Headphones,
 } from "lucide-react";
 import { getLivelloColors } from "../lib/livelloStyle";
 import { toast } from "sonner";
@@ -647,6 +648,21 @@ export default function GiornoDetailPage() {
     return false;
   }, [cicloLabel]);
 
+  const isCiclo9 = React.useMemo(() => {
+    const s = (cicloLabel || "").toLowerCase();
+    return s.includes("ciclo 9");
+  }, [cicloLabel]);
+
+  const isAllenamentoA = React.useMemo(() => {
+    return String(giornoLabel || "").toLowerCase().includes("allenamento a");
+  }, [giornoLabel]);
+
+  const nousAudioSrc = isCiclo9
+    ? isAllenamentoA
+      ? "/audio/nous_seduta_a.mp3"
+      : "/audio/nous_seduta_b.mp3"
+    : null;
+
   const { getStato, setStato, toggleGiorno } = useAllenamentiStati();
   const statoCorrente: StatoAllenamento = getStato(livello ?? "", giornoNum);
   const isCompletato = statoCorrente === "completato";
@@ -887,6 +903,43 @@ export default function GiornoDetailPage() {
           </div>
         )}
       </div>
+
+      {/* CARD GUIDA SOMATICA NOUS (Attiva in Ciclo 9 / Finale Guidato a Voce Maschile & Musica Soave) */}
+      {nousAudioSrc && (
+        <div className="rounded-2xl bg-[#09090b] border-2 border-[#1c00ff] p-4 text-white shadow-xl space-y-3 print:hidden animate-in fade-in">
+          <div className="flex items-center justify-between gap-2 flex-wrap">
+            <div className="flex items-center gap-2.5">
+              <span className="p-2 rounded-xl bg-[#1c00ff] text-[#e3ff00] shadow-sm">
+                <Headphones className="size-4" />
+              </span>
+              <div>
+                <span className="text-xs font-black uppercase tracking-wider text-[#e3ff00] flex items-center gap-1.5">
+                  <span>Guida Somatica NOUS — Voce & Musica Soave</span>
+                </span>
+                <span className="text-[11px] text-zinc-300 font-semibold block mt-0.5">
+                  {isAllenamentoA
+                    ? "Respirazione Decompressiva 3D Toraco-Pelvica (1:2) + Scansione Somatica"
+                    : "Sospiro Fisiologico (5 cicli) + Box Breathing Quadrato (4-4-4-4)"}
+                </span>
+              </div>
+            </div>
+            <span className="px-2.5 py-0.5 rounded-full text-[10px] font-black uppercase tracking-wider bg-[#1c00ff]/30 text-[#e3ff00] border border-[#1c00ff]/60 flex items-center gap-1">
+              <span>🧘‍♂️ 8 Minuti di Finale</span>
+            </span>
+          </div>
+
+          <div className="p-3 rounded-xl bg-zinc-950 border border-zinc-800 space-y-2">
+            <ExecutiveAudioPlayer
+              src={nousAudioSrc}
+              durationSec={isAllenamentoA ? 216 : 212}
+            />
+          </div>
+
+          <p className="text-xs text-zinc-400 italic leading-relaxed">
+            «Mettiti comodo sul tappetino, indossa gli auricolari e premi Play: lascia che la voce calma di Nous e la musica d'atmosfera ti accompagnino nel ritorno al tuo equilibrio naturale.»
+          </p>
+        </div>
+      )}
 
       {/* 1. TASTO FEEDBACK SEDUTA & RPE (Fuori dal box delle spunte, allargato a tutto schermo, spessore compatto) */}
       <div className="print:hidden">

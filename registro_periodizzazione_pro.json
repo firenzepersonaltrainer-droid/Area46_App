@@ -2,8 +2,8 @@
   "programma": "Landmine Lab - Livello PRO",
   "fonte_catalogo_esclusiva": "PRO database esercizi (escluso foglio elenco completo)",
   "macrociclo_attuale": "Sviluppo Multicompetenze e Rotazione Catalogo PRO (163 esercizi)",
-  "mesociclo_attuale": "Mesociclo 3 (Cicli 7, 8, 9) - IN CORSO",
-  "ciclo_attivo_da_pianificare": "Ciclo 9 (Mesociclo 3 - Scarico Mod. B)",
+  "mesociclo_attuale": "Mesociclo 3 (Cicli 7, 8, 9) - IN CORSO (Fase Finale Scarico)",
+  "ciclo_attivo_da_pianificare": "Ciclo 9 (Mesociclo 3 - Scarico Mod. B - Somatico NOUS)",
   "storico_cicli": {
     "Ciclo 1": {
       "status": "completato / transizione",
@@ -44,10 +44,9 @@
       "focus": "Picco Mesociclo 3: Varietà Warm Up (Ground Mobility Series + Side Closing in A; Tri-set Wall Stretch 3x45\" con cicli respiratori + Wall Driver 3x45\" + Bat around head 3x45\" in B), Intensificazione Fondamentali RPE 8.5 (COMBO Split Snatch H-H Switch 4x6, Landmine Coiled Deadlift 4x5+5), Seated Endless Rope Power Pull 4x40\", Aerial Jerk 4x6+6 (RBS 30\" - Rest 60\"), Punch Isoinerziale, Matador Transitions e AMRAP progressivo 10'-11'-13' (Dragon Roll 5' dedicato in B1 e 50 rep al giro in B2/B3; skierg lunges alternati)"
     },
     "Ciclo 9": {
-      "status": "attivo / in corso",
-      "sessioni": 2,
-      "data_avvio": "2026-11-17",
-      "rpe_target": "RPE 7-9"
+      "status": "attivo / programmato",
+      "sessioni": 6,
+      "focus": "Chiusura Mesociclo 3 (Scarico Mod. B - NOUS Somatico): Cardio iniziale (Vogatore 5' in A; Camminata in salita 5' in B), Balistici e rotazionali (Neutral Clubbell 4x8+8, Pendulum TS manubrio 3x8+8, Bat around the head 3x45\", Dumbbell Pendulum lunge 3x6+6), Heavy Rope flussi (Underhand Sneak 3x45\" e Matador Transitions 1x5'), Endless Rope da seduto e Deadbug, Finale guidato NOUS (8 minuti con voce calma e soave musica ambient: Respirazione Decompressiva 3D in A, Sospiro Fisiologico e Box Breathing in B)"
     }
   },
   "pattern_status": {
@@ -68,7 +67,7 @@
     }
   },
   "totale_esercizi_catalogo": 164,
-  "esercizi_utilizzati": 118,
+  "esercizi_utilizzati": 122,
   "esercizi": [
     {
       "id": "43",
@@ -387,8 +386,8 @@
       "pattern": "core training, trazione orizzontale",
       "ruolo": "accessrio",
       "categoria": "forza e struttura",
-      "last_cycle_used": null,
-      "usage_count": 0
+      "last_cycle_used": "Ciclo 9",
+      "usage_count": 2
     },
     {
       "id": "89",
@@ -397,8 +396,8 @@
       "pattern": "core training catene crociate",
       "ruolo": "accessorio",
       "categoria": "forza e struttura",
-      "last_cycle_used": "Ciclo 8",
-      "usage_count": 10
+      "last_cycle_used": "Ciclo 9",
+      "usage_count": 12
     },
     {
       "id": "232",
@@ -597,8 +596,8 @@
       "pattern": "cerniera d'anca, core stability, affondo",
       "ruolo": "complementare",
       "categoria": "potenza e balistica",
-      "last_cycle_used": "Ciclo 6",
-      "usage_count": 2
+      "last_cycle_used": "Ciclo 9",
+      "usage_count": 4
     },
     {
       "id": "187",
@@ -857,8 +856,8 @@
       "pattern": "rope flow",
       "ruolo": "complementare",
       "categoria": "skill e combo",
-      "last_cycle_used": null,
-      "usage_count": 0
+      "last_cycle_used": "Ciclo 9",
+      "usage_count": 2
     },
     {
       "id": "108",
@@ -1067,8 +1066,8 @@
       "pattern": "camminata",
       "ruolo": "engine",
       "categoria": "engine e benchmark",
-      "last_cycle_used": null,
-      "usage_count": 0
+      "last_cycle_used": "Ciclo 9",
+      "usage_count": 2
     },
     {
       "id": "14",
@@ -1447,8 +1446,8 @@
       "pattern": "circonduzione spalle, rotazione piano trasverso",
       "ruolo": "",
       "categoria": "warm up e mobilità",
-      "last_cycle_used": "Ciclo 8",
-      "usage_count": 4
+      "last_cycle_used": "Ciclo 9",
+      "usage_count": 6
     },
     {
       "id": "160",
@@ -1477,8 +1476,8 @@
       "pattern": "flessoestensione della spalla, rotazione sul piano trasverso",
       "ruolo": "",
       "categoria": "warm up e mobilità",
-      "last_cycle_used": "Ciclo 5",
-      "usage_count": 1
+      "last_cycle_used": "Ciclo 9",
+      "usage_count": 3
     },
     {
       "id": "163",
@@ -1497,8 +1496,8 @@
       "pattern": "core stability, flessoestensione spalle, rotazione sul piano trasverso",
       "ruolo": "",
       "categoria": "warm up e mobilità",
-      "last_cycle_used": null,
-      "usage_count": 0
+      "last_cycle_used": "Ciclo 9",
+      "usage_count": 2
     },
     {
       "id": "29",
@@ -1699,8 +1698,8 @@
       "ultimo_ciclo_usato": "Ciclo 6",
       "presenze_totali": 1,
       "stato": "USATO",
-      "usage_count": 9,
-      "last_cycle_used": "Ciclo 8"
+      "usage_count": 11,
+      "last_cycle_used": "Ciclo 9"
     },
     {
       "id": "243",
@@ -1711,8 +1710,8 @@
       "ultimo_ciclo_usato": "Ciclo 6",
       "presenze_totali": 1,
       "stato": "USATO",
-      "usage_count": 9,
-      "last_cycle_used": "Ciclo 8"
+      "usage_count": 11,
+      "last_cycle_used": "Ciclo 9"
     }
   ]
 }

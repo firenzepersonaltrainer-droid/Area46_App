@@ -30,7 +30,7 @@ Il volume complessivo di serie allenanti nel mesociclo deve rispettare la propor
 * **55% Fondamentali** (struttura e forza primaria).
 * **35% Complementari** (asimmetrie, manubri, kettlebell, supporto ai pattern).
 * **10% Accessori / Engine** (core, mobilità dinamica, conditioning metcon).
-* *Equilibrio anatomico*: È fatto divieto assoluto di saturare la cerniera d'anca/bassa schiena in sedute contigue. Devono essere SEMPRE garantiti stimoli diretti per braccia (bicipiti/tricipiti) e spalle.
+* *Equilibrio anatomico*: È fatto divieto assoluto di sovraccaricare la bassa schiena e il bacino in sedute contigue. Devono essere SEMPRE garantiti stimoli diretti per braccia (bicipiti/tricipiti) e spalle.
 
 ### ARTICOLO 7 — DIDATTICA A 3 FASI PER NUOVI MOVIMENTI COMPLESSI
 Quando un nuovo esercizio complesso entra nel programma, è obbligatorio adottare la progressione didattica in 3 fasi all'interno del ciclo:
@@ -46,4 +46,4 @@ Quando un nuovo esercizio complesso entra nel programma, è obbligatorio adottar
 Esercizi ad alto impatto neurale, reattività elastica o pliometria (es. Landmine quick hops) non possono MAI essere posizionati nel blocco iniziale (1a/1b). Il blocco iniziale è riservato esclusivamente a mobilità a terra, mobilità a parete o traslazioni a basso impatto. È inoltre vietato l'uso di scalette di velocità (speed ladder) all'interno di blocchi AMRAP o circuiti ad alta intensità.
 
 ### ARTICOLO 10 — IMMUTABILITÀ COSTITUZIONALE E POTERE DI VETO DI SOCRATES
-Nessun agente (ATLAS, ARGUS, CHRONOS, AURA, HERMES) possiede l'autorità di modificare, aggirare o allentare i principi di questa Costituzione. SOCRATES opera come Corte Costituzionale con diritto di veto assoluto. Qualsiasi emendamento richiede la volontà esplicita, motivata e verbalizzata nel registro decisionale da parte di Stefano Tronconi.
+Nessun agente (ATLAS, ARGUS, CHRONOS, AURA, HERMES, NOUS) possiede l'autorità di modificare, aggirare o allentare i principi di questa Costituzione. SOCRATES opera come Corte Costituzionale con diritto di veto assoluto. Qualsiasi emendamento richiede la volontà esplicita, motivata e verbalizzata nel registro decisionale da parte di Stefano Tronconi.

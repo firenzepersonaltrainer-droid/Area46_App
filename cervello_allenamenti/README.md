@@ -25,13 +25,14 @@ Il Cervello si articola in 4 pilastri operativi:
 cervello allenamenti/
 ├── README.md                  # Questo manifesto e mappa di sistema
 ├── CONSTITUTION.md            # I 10 Principi Sacri e Inviolabili del Metodo Landmine Lab
-├── AGENTS/                    # La Squadra dei 6 Agenti Specializzati
+├── AGENTS/                    # La Squadra dei 7 Agenti Specializzati
 │   ├── ATLAS.md               # Biomeccanica, Biotensegrità & Catalogo 163 Esercizi
 │   ├── ARGUS.md               # Visione Artificiale, Analisi Video & Cinetica Motoria
 │   ├── CHRONOS.md             # Periodizzazione, Onde RPE, Tetto 60' & Rapporto 55:35:10
 │   ├── AURA.md                # Readiness Pre-Seduta (3 Slider) & Feedback Post (PSJP)
 │   ├── SOCRATES.md            # Clone Cognitivo di Stefano & Custode Anti-Deriva
-│   └── HERMES.md              # Gateway Clienti, Magic Link & Fruizione Fluida
+│   ├── HERMES.md              # Gateway Clienti, Magic Link & Fruizione Fluida
+│   └── NOUS.md                # Neuroscienze, Metacognizione, Apprendimento & Respiro
 ├── CONTEXT_FILTERS/           # Filtri di Contesto Operativo (Osmosi & Discernimento)
 │   ├── IN_PRESENZA_LAB.md     # Allenamento in Studio (Supervisione Diretta & Alti Carichi)
 │   ├── A_DISTANZA_AI_PT.md    # Allenamento Digitale (Autonomia Atleta & Massima Sicurezza)
@@ -44,7 +45,7 @@ cervello allenamenti/
 
 ---
 
-## 3. LA SQUADRA DEI 6 AGENTI SPECIALIZZATI
+## 3. LA SQUADRA DEI 7 AGENTI SPECIALIZZATI
 
 1. **ATLAS (Biomeccanica & Biotensegrità)**:
    - Custode del coiling rotazionale, catene miofasciali a spirale, integrità articolare e catalogo esclusivo dei 163 esercizi PRO.
@@ -65,6 +66,10 @@ cervello allenamenti/
 6. **HERMES (Gateway Clienti & User Interface)**:
    - Gestore della relazione tecnica con l'atleta: eroga schede tramite **Magic Link** sicuri per smartphone (zero attrito, no password dimenticate).
    - Traduce le complessità biomeccaniche e temporali in istruzioni sintetiche, chiare, coinvolgenti ed esenti da ambiguità.
+7. **NOUS (Neuroscienze, Metacognizione, Apprendimento & Respiro)**:
+   - La mente intuitiva, pedagogica e somatica: trasforma l'atleta da esecutore passivo a soggetto cosciente del proprio corpo.
+   - Opera in due modalità: **Regia Silenziosa** (box di intenzione compatto, micro-cues nel timer di recupero, cues sensoriali senza dogmi) e **Guida Vocale Attiva** (modulo ibrido speciale di 2 allenamenti consecutivi con voce maschile profonda e calma: 1° ascolto/de-tensione, 2° facilità dell'apprendimento).
+   - Custode dei protocolli respiratori (Sospiro Fisiologico con video guida YouTube `csiYmecr5Mk`, Box Breathing, respirazione 3D toraco-pelvica di fine seduta) e delle scienze dell'apprendimento motorio.
 
 ---
 
