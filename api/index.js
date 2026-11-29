@@ -44084,10 +44084,10 @@ async function tryLoadConfigFromGoogleDrive() {
     if (driveDb.allenamenti && Array.isArray(driveDb.allenamenti) && driveDb.allenamenti.length > 50) {
       const cloudMissing = driveDb.allenamenti.filter((a) => !(a.parametri || "").trim()).length;
       const currentMissing = (db.allenamenti || []).filter((a) => !(a.parametri || "").trim()).length;
-      if (cloudMissing <= currentMissing) {
+      if (cloudMissing <= currentMissing && driveDb.allenamenti.length >= (db.allenamenti || []).length) {
         db.allenamenti = driveDb.allenamenti;
       } else {
-        console.log(`\u{1F6E1}\uFE0F [AREA46 GUARDIAN] Mantenuta versione allenamenti locale (${currentMissing} mancanti) rispetto al cloud (${cloudMissing} mancanti).`);
+        console.log(`\u{1F6E1}\uFE0F [AREA46 GUARDIAN] Mantenuta versione allenamenti locale (${(db.allenamenti || []).length} righe) rispetto al cloud (${driveDb.allenamenti.length} righe).`);
       }
     }
     saveData(db, true);
