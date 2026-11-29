@@ -11,7 +11,7 @@
       "destination": "/api/index"
     },
     {
-      "source": "/((?!api|app-api).*)",
+      "source": "/((?!api|app-api|audio|assets|.*\\.[a-zA-Z0-9]+$).*)",
       "destination": "/index.html"
     }
   ],

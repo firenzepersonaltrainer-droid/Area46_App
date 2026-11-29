@@ -2032,6 +2032,26 @@ export async function handleLocalApi(
     }
   }
 
+  if (pathname.startsWith("/audio/") || pathname.startsWith("/app-api/audio/")) {
+    const fileName = path.basename(pathname);
+    let filePath = path.resolve(__dirname, "public", "audio", fileName);
+    if (!fs.existsSync(filePath)) {
+      filePath = path.resolve(__dirname, "dist", "audio", fileName);
+    }
+    if (!fs.existsSync(filePath)) {
+      filePath = path.resolve(process.cwd(), "public", "audio", fileName);
+    }
+    if (fs.existsSync(filePath)) {
+      res.setHeader("Content-Type", "audio/mpeg");
+      res.setHeader("Access-Control-Allow-Origin", "*");
+      res.setHeader("Accept-Ranges", "bytes");
+      const stat = fs.statSync(filePath);
+      res.setHeader("Content-Length", stat.size);
+      const stream = fs.createReadStream(filePath);
+      return stream.pipe(res);
+    }
+  }
+
   if (!pathname.startsWith("/app-api")) {
     const route = url.searchParams.get("__route");
     if (route) {

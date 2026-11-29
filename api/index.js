@@ -44498,6 +44498,25 @@ async function handleLocalApi(req, res, next) {
       return res.end("Audio not found");
     }
   }
+  if (pathname.startsWith("/audio/") || pathname.startsWith("/app-api/audio/")) {
+    const fileName = path6.basename(pathname);
+    let filePath = path6.resolve(__dirname, "public", "audio", fileName);
+    if (!fs7.existsSync(filePath)) {
+      filePath = path6.resolve(__dirname, "dist", "audio", fileName);
+    }
+    if (!fs7.existsSync(filePath)) {
+      filePath = path6.resolve(process.cwd(), "public", "audio", fileName);
+    }
+    if (fs7.existsSync(filePath)) {
+      res.setHeader("Content-Type", "audio/mpeg");
+      res.setHeader("Access-Control-Allow-Origin", "*");
+      res.setHeader("Accept-Ranges", "bytes");
+      const stat = fs7.statSync(filePath);
+      res.setHeader("Content-Length", stat.size);
+      const stream = fs7.createReadStream(filePath);
+      return stream.pipe(res);
+    }
+  }
   if (!pathname.startsWith("/app-api")) {
     const route = url.searchParams.get("__route");
     if (route) {
