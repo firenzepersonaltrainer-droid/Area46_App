@@ -55,3 +55,5 @@ scratch/
 # Physical audio uploads
 uploads/audio_notes/*
 !uploads/audio_notes/.gitkeep
+.vercel
+.env*
