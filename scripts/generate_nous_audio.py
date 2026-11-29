@@ -172,6 +172,9 @@ def create_voice_track(text, tmp_path):
 
 def mix_voice_and_music(voice_path, output_path):
     container = av.open(voice_path)
+    in_stream = container.streams.audio[0]
+    sample_rate = in_stream.rate or 44100  # Rilevamento dinamico automatico: zero assunzioni sul sample rate!
+    
     frames = []
     for frame in container.decode(audio=0):
         frames.append(frame.to_ndarray())
@@ -179,7 +182,6 @@ def mix_voice_and_music(voice_path, output_path):
     
     # La traccia vocale decodificata da PyAV è già in formato float32 compreso tra -1.0 e 1.0
     voice_audio = np.concatenate(frames, axis=1)[0].astype(np.float32) # mono 1D array
-    sample_rate = 24000
     total_samples = len(voice_audio)
     duration_sec = total_samples / sample_rate + 3.0 # 3 secondi di coda musicale rilassante
     
@@ -202,10 +204,10 @@ def mix_voice_and_music(voice_path, output_path):
     
     out_int16 = (mixed * 32767.0).astype(np.int16)
     
-    # Scrivi con PyAV in MP3
+    # Scrivi con PyAV in MP3 al sample_rate esatto nativo della sorgente
     out_container = av.open(output_path, mode="w")
     out_stream = out_container.add_stream("mp3", rate=sample_rate)
-    out_stream.bit_rate = 128000
+    out_stream.bit_rate = 192000
     
     # Scrivi a blocchi di 2048 campioni
     block_size = 2048
