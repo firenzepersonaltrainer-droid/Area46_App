@@ -313,6 +313,12 @@ export async function process24hReminders(
       telefono,
     });
 
+    // 🛡️ CLAIM-THEN-SEND: blocca la prenotazione prima dell'invio
+    if (!dryRun) {
+      bk.reminder_24h_sent = true;
+      bk.reminder_24h_sent_at = now.toISOString();
+    }
+
     let emailSentOk = false;
     if (!dryRun && sendEmailFn && emailDest) {
       try {

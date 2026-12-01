@@ -42751,6 +42751,10 @@ async function process24hReminders(db2, options = {}) {
       testoLimiteData,
       telefono
     });
+    if (!dryRun) {
+      bk.reminder_24h_sent = true;
+      bk.reminder_24h_sent_at = now.toISOString();
+    }
     let emailSentOk = false;
     if (!dryRun && sendEmailFn && emailDest) {
       try {
@@ -42858,6 +42862,10 @@ var reminderSchedulerTimer = null;
 var isReminderScanRunning = false;
 function ensureReminderBackgroundScheduler() {
   if (reminderSchedulerTimer) return;
+  if (process.env.VERCEL || process.env.AWS_LAMBDA_FUNCTION_NAME || process.env.ENABLE_REMINDER_SCHEDULER !== "true") {
+    reminderSchedulerTimer = "disabled";
+    return;
+  }
   const initTimeout = setTimeout(async () => {
     try {
       if (db && !isReminderScanRunning) {
@@ -43854,7 +43862,17 @@ async function syncDataToGoogleDrive(fullDb) {
         if (b.id) bkMap.set(b.id, b);
       }
       for (const b of incoming) {
-        if (b.id) bkMap.set(b.id, b);
+        if (!b.id) continue;
+        const prev = bkMap.get(b.id);
+        if (prev && prev.reminder_24h_sent && !b.reminder_24h_sent) {
+          const merged = { ...b };
+          for (const k of Object.keys(prev)) {
+            if (k.startsWith("reminder_24h_")) merged[k] = prev[k];
+          }
+          bkMap.set(b.id, merged);
+        } else {
+          bkMap.set(b.id, b);
+        }
       }
       driveDb.prenotazioni_slot = Array.from(bkMap.values());
     }
@@ -43886,7 +43904,18 @@ async function syncDataToGoogleDrive(fullDb) {
       driveDb.preferenze_utente = fullDb.preferenze_utente || [];
     }
     if (fullDb.notifiche_email !== void 0) {
-      driveDb.notifiche_email = fullDb.notifiche_email || [];
+      const m = /* @__PURE__ */ new Map();
+      for (const e of [...fullDb.notifiche_email || [], ...driveDb.notifiche_email || []]) {
+        if (e && e.id && !m.has(e.id)) m.set(e.id, e);
+      }
+      driveDb.notifiche_email = Array.from(m.values()).sort((a, b) => String(b.inviato_il || "").localeCompare(String(a.inviato_il || ""))).slice(0, 1500);
+    }
+    if (fullDb.notifiche_promemoria !== void 0 || driveDb.notifiche_promemoria !== void 0) {
+      const m = /* @__PURE__ */ new Map();
+      for (const e of [...fullDb.notifiche_promemoria || [], ...driveDb.notifiche_promemoria || []]) {
+        if (e && e.id && !m.has(e.id)) m.set(e.id, e);
+      }
+      driveDb.notifiche_promemoria = Array.from(m.values()).sort((a, b) => String(b.inviato_il || "").localeCompare(String(a.inviato_il || ""))).slice(0, 1500);
     }
     if (fullDb.eccezioni_calendario !== void 0) {
       driveDb.eccezioni_calendario = fullDb.eccezioni_calendario || [];
@@ -44001,9 +44030,26 @@ async function tryLoadConfigFromGoogleDrive() {
       );
     }
     if (driveDb.prenotazioni_slot && Array.isArray(driveDb.prenotazioni_slot)) {
-      db.prenotazioni_slot = driveDb.prenotazioni_slot.filter(
-        (p) => !isBookingIdCancelled(p.id, db.prenotazioni_cancellate)
-      );
+      const localRem = /* @__PURE__ */ new Map();
+      for (const p of db.prenotazioni_slot || []) {
+        if (p && p.id && p.reminder_24h_sent) localRem.set(p.id, p);
+      }
+      db.prenotazioni_slot = driveDb.prenotazioni_slot.filter((p) => !isBookingIdCancelled(p.id, db.prenotazioni_cancellate)).map((p) => {
+        const l = localRem.get(p.id);
+        if (l && !p.reminder_24h_sent) {
+          const merged = { ...p };
+          for (const k of Object.keys(l)) if (k.startsWith("reminder_24h_")) merged[k] = l[k];
+          return merged;
+        }
+        return p;
+      });
+    }
+    if (Array.isArray(driveDb.notifiche_promemoria)) {
+      const m = /* @__PURE__ */ new Map();
+      for (const e of [...db.notifiche_promemoria || [], ...driveDb.notifiche_promemoria]) {
+        if (e && e.id && !m.has(e.id)) m.set(e.id, e);
+      }
+      db.notifiche_promemoria = Array.from(m.values());
     }
     if (driveDb.movimenti_crediti && Array.isArray(driveDb.movimenti_crediti)) {
       const movMap = /* @__PURE__ */ new Map();
@@ -44054,7 +44100,11 @@ async function tryLoadConfigFromGoogleDrive() {
       db.preferenze_utente = driveDb.preferenze_utente;
     }
     if (driveDb.notifiche_email && Array.isArray(driveDb.notifiche_email)) {
-      db.notifiche_email = driveDb.notifiche_email;
+      const m = /* @__PURE__ */ new Map();
+      for (const e of [...db.notifiche_email || [], ...driveDb.notifiche_email]) {
+        if (e && e.id && !m.has(e.id)) m.set(e.id, e);
+      }
+      db.notifiche_email = Array.from(m.values()).sort((a, b) => String(b.inviato_il || "").localeCompare(String(a.inviato_il || "")));
     }
     if (driveDb.eccezioni_calendario && Array.isArray(driveDb.eccezioni_calendario)) {
       const excMap = /* @__PURE__ */ new Map();
@@ -44159,6 +44209,21 @@ async function sendEmailNotification(arg1, arg2) {
   const subject = (params.subject || "Notifica Area46 Landmine Lab").trim();
   const bodyText = (params.body || "").toString();
   const htmlBody = params.html || (bodyText ? `<p style="font-family: sans-serif; font-size: 14px; color: #333; line-height: 1.6;">${bodyText.split("\n").join("<br>")}</p>` : "<p>Notifica Area46 Landmine Lab</p>");
+  if (params.tipo === "promemoria_24h" && recipient) {
+    const key = `${recipient.toLowerCase()}|${subject}`;
+    const limit = Date.now() - 20 * 3600 * 1e3;
+    const g = globalThis;
+    g.__area46ReminderSent = g.__area46ReminderSent || /* @__PURE__ */ new Map();
+    const memTs = g.__area46ReminderSent.get(key) || 0;
+    const dup = memTs > limit || (db.notifiche_email || []).some(
+      (e) => e && e.tipo === "promemoria_24h" && `${String(e.destinatario || "").toLowerCase()}|${e.oggetto}` === key && new Date(e.inviato_il || 0).getTime() > limit
+    );
+    if (dup) {
+      console.warn(`[REMINDER 24H FUSE] Bloccato duplicato per ${recipient}`);
+      return { skipped: true, reason: "duplicate_reminder_blocked" };
+    }
+    g.__area46ReminderSent.set(key, Date.now());
+  }
   const emailRecord = {
     id: `email-${Date.now()}-${Math.floor(Math.random() * 1e3)}`,
     destinatario: recipient,
@@ -46522,6 +46587,22 @@ CALENDARIO E PRENOTAZIONI:
   if (pathname === "/app-api/promemoria-24h/check" && (method === "GET" || method === "POST")) {
     const isDryRun = url.searchParams.get("dryRun") === "true" || parsedBody?.dryRun === true;
     const refDateParam = url.searchParams.get("date") || parsedBody?.date;
+    if (!isDryRun) {
+      const ua = String(req.headers["user-agent"] || "");
+      const auth = String(req.headers["authorization"] || "");
+      const secret = process.env.CRON_SECRET || "";
+      const isCron = ua.startsWith("vercel-cron") || secret && auth === `Bearer ${secret}`;
+      const isLocalDev = !process.env.VERCEL;
+      if (!isCron && !isLocalDev) {
+        res.statusCode = 403;
+        return res.end(JSON.stringify({ ok: false, error: "Invio reale promemoria consentito solo al Cron. Usa ?dryRun=true." }));
+      }
+      if (refDateParam) {
+        res.statusCode = 400;
+        return res.end(JSON.stringify({ ok: false, error: "Parametro date ammesso solo in dryRun." }));
+      }
+      await ensureLatestDataFromDrive(true);
+    }
     const scanDate = refDateParam ? new Date(refDateParam) : /* @__PURE__ */ new Date();
     const report = await process24hReminders(db, {
       dryRun: isDryRun,

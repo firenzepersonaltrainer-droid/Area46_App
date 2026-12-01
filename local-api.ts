@@ -33,6 +33,12 @@ let reminderSchedulerTimer: any = null;
 let isReminderScanRunning = false;
 export function ensureReminderBackgroundScheduler() {
   if (reminderSchedulerTimer) return;
+  // FIX ANTI-SPAM (01/12/2026): su serverless (Vercel) ogni cold start creava un proprio
+  // scheduler con dati stantii → email promemoria duplicate. Lì vale SOLO il Cron Vercel.
+  if (process.env.VERCEL || process.env.AWS_LAMBDA_FUNCTION_NAME || process.env.ENABLE_REMINDER_SCHEDULER !== "true") {
+    reminderSchedulerTimer = "disabled";
+    return;
+  }
   // Scansione iniziale all'avvio dopo 10 secondi
   const initTimeout = setTimeout(async () => {
     try {
@@ -1271,7 +1277,18 @@ async function syncDataToGoogleDrive(fullDb: any) {
         if (b.id) bkMap.set(b.id, b);
       }
       for (const b of incoming) {
-        if (b.id) bkMap.set(b.id, b);
+        if (!b.id) continue;
+        const prev = bkMap.get(b.id);
+        // FIX ANTI-SPAM: il flag promemoria inviato non può MAI regredire a false
+        if (prev && prev.reminder_24h_sent && !b.reminder_24h_sent) {
+          const merged = { ...b };
+          for (const k of Object.keys(prev)) {
+            if (k.startsWith("reminder_24h_")) merged[k] = prev[k];
+          }
+          bkMap.set(b.id, merged);
+        } else {
+          bkMap.set(b.id, b);
+        }
       }
       driveDb.prenotazioni_slot = Array.from(bkMap.values());
     }
@@ -1303,7 +1320,22 @@ async function syncDataToGoogleDrive(fullDb: any) {
       driveDb.preferenze_utente = fullDb.preferenze_utente || [];
     }
     if (fullDb.notifiche_email !== undefined) {
-      driveDb.notifiche_email = fullDb.notifiche_email || [];
+      const m = new Map<string, any>();
+      for (const e of [...(fullDb.notifiche_email || []), ...(driveDb.notifiche_email || [])]) {
+        if (e && e.id && !m.has(e.id)) m.set(e.id, e);
+      }
+      driveDb.notifiche_email = Array.from(m.values())
+        .sort((a: any, b: any) => String(b.inviato_il || "").localeCompare(String(a.inviato_il || "")))
+        .slice(0, 1500);
+    }
+    if (fullDb.notifiche_promemoria !== undefined || driveDb.notifiche_promemoria !== undefined) {
+      const m = new Map<string, any>();
+      for (const e of [...(fullDb.notifiche_promemoria || []), ...(driveDb.notifiche_promemoria || [])]) {
+        if (e && e.id && !m.has(e.id)) m.set(e.id, e);
+      }
+      driveDb.notifiche_promemoria = Array.from(m.values())
+        .sort((a: any, b: any) => String(b.inviato_il || "").localeCompare(String(a.inviato_il || "")))
+        .slice(0, 1500);
     }
     if (fullDb.eccezioni_calendario !== undefined) {
       driveDb.eccezioni_calendario = fullDb.eccezioni_calendario || [];
@@ -1424,9 +1456,29 @@ async function tryLoadConfigFromGoogleDrive() {
       );
     }
     if (driveDb.prenotazioni_slot && Array.isArray(driveDb.prenotazioni_slot)) {
-      db.prenotazioni_slot = driveDb.prenotazioni_slot.filter(
-        (p: any) => !isBookingIdCancelled(p.id, db.prenotazioni_cancellate)
-      );
+      // FIX ANTI-SPAM: conserva i flag promemoria già impostati in memoria
+      const localRem = new Map<string, any>();
+      for (const p of (db.prenotazioni_slot || [])) {
+        if (p && p.id && p.reminder_24h_sent) localRem.set(p.id, p);
+      }
+      db.prenotazioni_slot = driveDb.prenotazioni_slot
+        .filter((p: any) => !isBookingIdCancelled(p.id, db.prenotazioni_cancellate))
+        .map((p: any) => {
+          const l = localRem.get(p.id);
+          if (l && !p.reminder_24h_sent) {
+            const merged = { ...p };
+            for (const k of Object.keys(l)) if (k.startsWith("reminder_24h_")) merged[k] = l[k];
+            return merged;
+          }
+          return p;
+        });
+    }
+    if (Array.isArray(driveDb.notifiche_promemoria)) {
+      const m = new Map<string, any>();
+      for (const e of [...(db.notifiche_promemoria || []), ...driveDb.notifiche_promemoria]) {
+        if (e && e.id && !m.has(e.id)) m.set(e.id, e);
+      }
+      db.notifiche_promemoria = Array.from(m.values());
     }
     // 🛡️ MERGE ADDITIVO MOVIMENTI CREDITI
     if (driveDb.movimenti_crediti && Array.isArray(driveDb.movimenti_crediti)) {
@@ -1479,7 +1531,12 @@ async function tryLoadConfigFromGoogleDrive() {
       db.preferenze_utente = driveDb.preferenze_utente;
     }
     if (driveDb.notifiche_email && Array.isArray(driveDb.notifiche_email)) {
-      db.notifiche_email = driveDb.notifiche_email;
+      const m = new Map<string, any>();
+      for (const e of [...(db.notifiche_email || []), ...driveDb.notifiche_email]) {
+        if (e && e.id && !m.has(e.id)) m.set(e.id, e);
+      }
+      db.notifiche_email = Array.from(m.values())
+        .sort((a: any, b: any) => String(b.inviato_il || "").localeCompare(String(a.inviato_il || "")));
     }
     if (driveDb.eccezioni_calendario && Array.isArray(driveDb.eccezioni_calendario)) {
       const excMap = new Map<string, any>();
@@ -1603,6 +1660,26 @@ export async function sendEmailNotification(
   const subject = (params.subject || "Notifica Area46 Landmine Lab").trim();
   const bodyText = (params.body || "").toString();
   const htmlBody = params.html || (bodyText ? `<p style="font-family: sans-serif; font-size: 14px; color: #333; line-height: 1.6;">${bodyText.split("\n").join("<br>")}</p>` : "<p>Notifica Area46 Landmine Lab</p>");
+
+  // 🛡️ FUSIBILE ANTI-SPAM PROMEMORIA (01/12/2026): max 1 promemoria per destinatario+oggetto ogni 20h
+  if (params.tipo === "promemoria_24h" && recipient) {
+    const key = `${recipient.toLowerCase()}|${subject}`;
+    const limit = Date.now() - 20 * 3600 * 1000;
+    const g: any = globalThis as any;
+    g.__area46ReminderSent = g.__area46ReminderSent || new Map<string, number>();
+    const memTs = g.__area46ReminderSent.get(key) || 0;
+    const dup = memTs > limit || (db.notifiche_email || []).some(
+      (e: any) =>
+        e && e.tipo === "promemoria_24h" &&
+        `${String(e.destinatario || "").toLowerCase()}|${e.oggetto}` === key &&
+        new Date(e.inviato_il || 0).getTime() > limit
+    );
+    if (dup) {
+      console.warn(`[REMINDER 24H FUSE] Bloccato duplicato per ${recipient}`);
+      return { skipped: true, reason: "duplicate_reminder_blocked" };
+    }
+    g.__area46ReminderSent.set(key, Date.now());
+  }
 
   const emailRecord = {
     id: `email-${Date.now()}-${Math.floor(Math.random() * 1000)}`,
@@ -4494,6 +4571,24 @@ CALENDARIO E PRENOTAZIONI:
     if (pathname === "/app-api/promemoria-24h/check" && (method === "GET" || method === "POST")) {
       const isDryRun = url.searchParams.get("dryRun") === "true" || parsedBody?.dryRun === true;
       const refDateParam = url.searchParams.get("date") || parsedBody?.date;
+
+      // 🛡️ ANTI-SPAM: invio reale consentito solo dal Cron Vercel o con CRON_SECRET
+      if (!isDryRun) {
+        const ua = String(req.headers["user-agent"] || "");
+        const auth = String(req.headers["authorization"] || "");
+        const secret = process.env.CRON_SECRET || "";
+        const isCron = ua.startsWith("vercel-cron") || (secret && auth === `Bearer ${secret}`);
+        const isLocalDev = !process.env.VERCEL;
+        if (!isCron && !isLocalDev) {
+          res.statusCode = 403;
+          return res.end(JSON.stringify({ ok: false, error: "Invio reale promemoria consentito solo al Cron. Usa ?dryRun=true." }));
+        }
+        if (refDateParam) {
+          res.statusCode = 400;
+          return res.end(JSON.stringify({ ok: false, error: "Parametro date ammesso solo in dryRun." }));
+        }
+        await ensureLatestDataFromDrive(true);
+      }
       const scanDate = refDateParam ? new Date(refDateParam) : new Date();
 
       const report = await process24hReminders(db, {
