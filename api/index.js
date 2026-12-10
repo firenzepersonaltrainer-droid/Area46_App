@@ -42763,27 +42763,29 @@ async function process24hReminders(db2, options = {}) {
           subject: `\u{1F4C5} Promemoria Allenamento Domani alle ${bk.orario} - Area46 Landmine Lab`,
           body: messaggio,
           html: `
-            <div style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; max-width: 580px; margin: 0 auto; background-color: #0b0f17; color: #ffffff; border-radius: 12px; overflow: hidden; border: 1px solid rgba(255,255,255,0.08);">
-              <div style="background: linear-gradient(135deg, #161e2e 0%, #0b0f17 100%); padding: 24px; border-bottom: 1px solid rgba(255,255,255,0.06); text-align: center;">
-                <h1 style="color: #ff6b00; margin: 0; font-size: 20px; font-weight: 800; letter-spacing: 1px;">AREA46 LANDMINE LAB</h1>
-                <p style="margin: 4px 0 0; color: #94a3b8; font-size: 13px; letter-spacing: 0.5px;">PROMEMORIA ALLENAMENTO</p>
+            <div style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif; max-width: 580px; margin: 0 auto; background-color: #ffffff; color: #000000; border-radius: 12px; overflow: hidden; border: 2px solid #1900F2;">
+              <div style="background-color: #ffffff; padding: 20px 24px 12px; text-align: center;">
+                <img src="https://area46-app.vercel.app/logo-area46-white.png" alt="Area46 Landmine Lab" width="150" style="display: block; margin: 0 auto; width: 150px; max-width: 60%; height: auto; border: 0;">
+              </div>
+              <div style="background-color: #1900F2; padding: 12px 24px; text-align: center;">
+                <p style="margin: 0; color: #ffffff; font-size: 14px; font-weight: 800; letter-spacing: 2px;">PROMEMORIA ALLENAMENTO</p>
               </div>
               <div style="padding: 28px 24px; line-height: 1.6;">
-                <p style="font-size: 16px; margin-top: 0; color: #f1f5f9;">Ciao <strong style="color: #ffffff;">${nome}</strong>!</p>
-                <div style="background-color: rgba(255, 107, 0, 0.08); border-left: 4px solid #ff6b00; padding: 14px 18px; border-radius: 6px; margin: 20px 0;">
-                  <p style="margin: 0; font-size: 15px; color: #ffffff;">
+                <p style="font-size: 16px; margin-top: 0; color: #000000;">Ciao <strong>${nome}</strong>!</p>
+                <div style="background-color: #F9DE47; border-left: 6px solid #1900F2; padding: 14px 18px; border-radius: 6px; margin: 20px 0;">
+                  <p style="margin: 0; font-size: 15px; color: #000000;">
                     Ti ricordiamo che <strong>domani alle ore ${bk.orario}</strong> hai un allenamento prenotato in Area46.<br>
-                    <span style="color: #ff9944;">Non mancare, ti aspettiamo carichi in sala!</span>
+                    <strong style="color: #1900F2;">Non mancare, ti aspettiamo!</strong>
                   </p>
                 </div>
-                <div style="background-color: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.06); padding: 14px 18px; border-radius: 6px; margin: 20px 0;">
-                  <p style="margin: 0; font-size: 13px; color: #94a3b8;">
-                    \u2139\uFE0F <strong>Promemoria utile:</strong> se hai un imprevisto, hai tempo fino alle ore <strong style="color: #ffffff;">${oraLimite} ${testoLimiteData}</strong> per modificare o disdire la tua prenotazione in autonomia dall'app senza perdere il credito.
+                <div style="background-color: #f4f4f4; border: 1px solid #e2e2e2; padding: 14px 18px; border-radius: 6px; margin: 20px 0;">
+                  <p style="margin: 0; font-size: 13px; color: #222222;">
+                    <strong style="color: #1900F2;">Se hai un imprevisto:</strong> hai tempo fino alle ore <strong>${oraLimite} ${testoLimiteData}</strong> per modificare o disdire la prenotazione in autonomia dall'app, senza perdere il credito.
                   </p>
                 </div>
-                <p style="margin: 24px 0 0; font-size: 13px; color: #64748b; text-align: center;">
-                  Area46 Training Lab \u2022 Via del Landmine 46, Firenze
-                </p>
+              </div>
+              <div style="background-color: #000000; padding: 14px 24px; text-align: center;">
+                <p style="margin: 0; font-size: 12px; font-weight: 700; letter-spacing: 1.5px; color: #F9DE47;">AREA46 LANDMINE LAB</p>
               </div>
             </div>
           `,
@@ -43752,6 +43754,20 @@ async function pullGoogleCalendarLabSlots(options = {}) {
 async function syncConfigToGoogleDrive(config) {
   return syncDataToGoogleDrive({ configurazione_lab: config });
 }
+async function detectStripeMethod(secretKey, paymentIntentId) {
+  try {
+    if (!secretKey || !paymentIntentId) return "stripe_card";
+    const id = typeof paymentIntentId === "string" ? paymentIntentId : paymentIntentId.id;
+    if (!id) return "stripe_card";
+    const r = await fetch(`https://api.stripe.com/v1/payment_intents/${id}?expand[]=payment_method`, {
+      headers: { Authorization: `Bearer ${secretKey.trim()}` }
+    });
+    const pi = await r.json();
+    return pi?.payment_method?.type === "paypal" ? "paypal" : "stripe_card";
+  } catch {
+    return "stripe_card";
+  }
+}
 async function sendPaymentToSggCloud(tx) {
   if (!tx) return;
   try {
@@ -43761,7 +43777,7 @@ async function sendPaymentToSggCloud(tx) {
       transaction_id: tx.codice_transazione || tx.id,
       amount: importo,
       payment_date: tx.created_at ? tx.created_at.slice(0, 10) : (/* @__PURE__ */ new Date()).toISOString().slice(0, 10),
-      payment_method: tx.metodo === "bonifico" ? "Bonifico" : tx.metodo === "contanti" ? "Contanti" : tx.metodo === "pos" ? "POS" : "Stripe",
+      payment_method: tx.metodo === "bonifico" ? "Bonifico" : tx.metodo === "contanti" ? "Contanti" : tx.metodo === "pos" ? "POS" : tx.metodo === "paypal" ? "PayPal" : "Stripe",
       description: tx.nome_pacchetto || tx.descrizione || "Pacchetto Landmine Lab",
       athlete_name: tx.nome_cliente || tx.atleta_nome || "Atleta Landmine",
       athlete_email: tx.email_cliente || tx.atleta_email || "",
@@ -44387,6 +44403,21 @@ Codice Transazione: ${transazione.codice_transazione}
 =============================================================================
 Movimento memorizzato nel registro fiscale.
     `.trim();
+  }
+  const profiloAtl = extra?.atleta || (db?.profili_utenti || []).find(
+    (p) => p.id === transazione.atleta_id || p.email === transazione.email_cliente
+  );
+  const cfOk = !!(transazione.codice_fiscale || profiloAtl?.codice_fiscale);
+  const indOk = !!(transazione.indirizzo || profiloAtl?.indirizzo);
+  if (!cfOk || !indOk) {
+    const mancanti = [!cfOk ? "codice fiscale" : "", !indOk ? "indirizzo" : ""].filter(Boolean).join(" e ");
+    oggetto = `\u26A0\uFE0F DATI FISCALI MANCANTI (${mancanti}) \u2014 ${oggetto}`;
+    corpo = `\u26A0\uFE0F ATTENZIONE: per ${nomeAtleta} mancano ${mancanti}.
+Nel gestionale SGG \xE8 stata creata solo la notula proforma, non la fattura.
+Per poter emettere la fattura, inserisci i dati mancanti nella scheda dell'atleta (Manager Atleti) o direttamente in SGG.
+=============================================================================
+
+${corpo}`;
   }
   await sendEmailNotification({
     to: emailCoach,
@@ -46922,7 +46953,7 @@ CALENDARIO E PRENOTAZIONI:
         id_pacchetto: pacchetto.id,
         nome_pacchetto: pacchetto.nome,
         importo_euro: (session.amount_total || 0) / 100,
-        metodo: "stripe_card",
+        metodo: await detectStripeMethod(secretKey, session.payment_intent),
         crediti_acquistati: packCrediti,
         debiti_decurtati: debitiDecurtati,
         anticipi_decurtati: anticipiScontati,
@@ -46972,6 +47003,7 @@ CALENDARIO E PRENOTAZIONI:
       saveData(db);
       await syncDataToGoogleDrive(db).catch(() => {
       });
+      await triggerSggSyncAsync(nuovaTransazione);
       return res.end(
         JSON.stringify({
           ok: true,
@@ -47056,7 +47088,7 @@ CALENDARIO E PRENOTAZIONI:
             id_pacchetto: pacchetto.id,
             nome_pacchetto: pacchetto.nome,
             importo_euro: (session.amount_total || 0) / 100,
-            metodo: "stripe_card",
+            metodo: await detectStripeMethod(db.configurazione_lab?.stripe_secret_key || process.env.STRIPE_SECRET_KEY, session.payment_intent),
             crediti_acquistati: packCrediti,
             debiti_decurtati: debitiDecurtati,
             anticipi_decurtati: anticipiScontati,
@@ -47106,6 +47138,7 @@ CALENDARIO E PRENOTAZIONI:
           saveData(db);
           await syncDataToGoogleDrive(db).catch(() => {
           });
+          await triggerSggSyncAsync(nuovaTransazione);
           await sendAdminPaymentNotification("stripe", nuovaTransazione, { pacchetto, atleta: walletOwner }).catch(() => {
           });
         }
@@ -47385,6 +47418,7 @@ Contatta l'atleta o invia un link di pagamento per regolarizzare la quota.
     saveData(db);
     await syncDataToGoogleDrive(db).catch(() => {
     });
+    if (!isBonifico) await triggerSggSyncAsync(nuovaTransazione);
     await sendAdminPaymentNotification(isBonifico ? "bonifico" : "manuale", nuovaTransazione, { pacchetto, atleta }).catch(() => {
     });
     res.statusCode = 201;

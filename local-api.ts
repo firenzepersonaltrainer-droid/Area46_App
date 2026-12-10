@@ -1164,6 +1164,22 @@ async function syncConfigToGoogleDrive(config: any) {
   return syncDataToGoogleDrive({ configurazione_lab: config });
 }
 
+// Capisce se un pagamento Stripe è stato fatto con PayPal o con carta (chiede il dettaglio a Stripe).
+async function detectStripeMethod(secretKey: string | undefined, paymentIntentId: any): Promise<string> {
+  try {
+    if (!secretKey || !paymentIntentId) return "stripe_card";
+    const id = typeof paymentIntentId === "string" ? paymentIntentId : paymentIntentId.id;
+    if (!id) return "stripe_card";
+    const r = await fetch(`https://api.stripe.com/v1/payment_intents/${id}?expand[]=payment_method`, {
+      headers: { Authorization: `Bearer ${secretKey.trim()}` },
+    });
+    const pi: any = await r.json();
+    return pi?.payment_method?.type === "paypal" ? "paypal" : "stripe_card";
+  } catch {
+    return "stripe_card";
+  }
+}
+
 async function sendPaymentToSggCloud(tx: any) {
   if (!tx) return;
   try {
@@ -1174,7 +1190,7 @@ async function sendPaymentToSggCloud(tx: any) {
       transaction_id: tx.codice_transazione || tx.id,
       amount: importo,
       payment_date: tx.created_at ? tx.created_at.slice(0, 10) : new Date().toISOString().slice(0, 10),
-      payment_method: tx.metodo === "bonifico" ? "Bonifico" : (tx.metodo === "contanti" ? "Contanti" : (tx.metodo === "pos" ? "POS" : "Stripe")),
+      payment_method: tx.metodo === "bonifico" ? "Bonifico" : (tx.metodo === "contanti" ? "Contanti" : (tx.metodo === "pos" ? "POS" : (tx.metodo === "paypal" ? "PayPal" : "Stripe"))),
       description: tx.nome_pacchetto || tx.descrizione || "Pacchetto Landmine Lab",
       athlete_name: tx.nome_cliente || tx.atleta_nome || "Atleta Landmine",
       athlete_email: tx.email_cliente || tx.atleta_email || "",
@@ -1864,6 +1880,23 @@ Codice Transazione: ${transazione.codice_transazione}
 =============================================================================
 Movimento memorizzato nel registro fiscale.
     `.trim();
+  }
+
+  // Avviso dati fiscali mancanti (senza CF/indirizzo SGG può emettere solo la notula proforma, non la fattura)
+  const profiloAtl = extra?.atleta || (db?.profili_utenti || []).find(
+    (p: any) => p.id === transazione.atleta_id || p.email === transazione.email_cliente
+  );
+  const cfOk = !!(transazione.codice_fiscale || profiloAtl?.codice_fiscale);
+  const indOk = !!(transazione.indirizzo || profiloAtl?.indirizzo);
+  if (!cfOk || !indOk) {
+    const mancanti = [!cfOk ? "codice fiscale" : "", !indOk ? "indirizzo" : ""].filter(Boolean).join(" e ");
+    oggetto = `⚠️ DATI FISCALI MANCANTI (${mancanti}) — ${oggetto}`;
+    corpo = `⚠️ ATTENZIONE: per ${nomeAtleta} mancano ${mancanti}.
+Nel gestionale SGG è stata creata solo la notula proforma, non la fattura.
+Per poter emettere la fattura, inserisci i dati mancanti nella scheda dell'atleta (Manager Atleti) o direttamente in SGG.
+=============================================================================
+
+${corpo}`;
   }
 
   await sendEmailNotification({
@@ -4998,7 +5031,7 @@ CALENDARIO E PRENOTAZIONI:
           id_pacchetto: pacchetto.id,
           nome_pacchetto: pacchetto.nome,
           importo_euro: (session.amount_total || 0) / 100,
-          metodo: "stripe_card",
+          metodo: await detectStripeMethod(secretKey, session.payment_intent),
           crediti_acquistati: packCrediti,
           debiti_decurtati: debitiDecurtati,
           anticipi_decurtati: anticipiScontati,
@@ -5053,6 +5086,7 @@ CALENDARIO E PRENOTAZIONI:
         db.transazioni_pagamenti.unshift(nuovaTransazione);
         saveData(db);
         await syncDataToGoogleDrive(db).catch(() => {});
+        await triggerSggSyncAsync(nuovaTransazione);
 
         return res.end(
           JSON.stringify({
@@ -5164,7 +5198,7 @@ CALENDARIO E PRENOTAZIONI:
               id_pacchetto: pacchetto.id,
               nome_pacchetto: pacchetto.nome,
               importo_euro: (session.amount_total || 0) / 100,
-              metodo: "stripe_card",
+              metodo: await detectStripeMethod(db.configurazione_lab?.stripe_secret_key || process.env.STRIPE_SECRET_KEY, session.payment_intent),
               crediti_acquistati: packCrediti,
               debiti_decurtati: debitiDecurtati,
               anticipi_decurtati: anticipiScontati,
@@ -5219,6 +5253,7 @@ CALENDARIO E PRENOTAZIONI:
             db.transazioni_pagamenti.unshift(nuovaTransazione);
             saveData(db);
             await syncDataToGoogleDrive(db).catch(() => {});
+            await triggerSggSyncAsync(nuovaTransazione);
             await sendAdminPaymentNotification("stripe", nuovaTransazione, { pacchetto, atleta: walletOwner }).catch(() => {});
           }
         }
@@ -5571,6 +5606,7 @@ Contatta l'atleta o invia un link di pagamento per regolarizzare la quota.
       db.transazioni_pagamenti.unshift(nuovaTransazione);
       saveData(db);
       await syncDataToGoogleDrive(db).catch(() => {});
+      if (!isBonifico) await triggerSggSyncAsync(nuovaTransazione);
       await sendAdminPaymentNotification(isBonifico ? "bonifico" : "manuale", nuovaTransazione, { pacchetto, atleta }).catch(() => {});
 
       res.statusCode = 201;
