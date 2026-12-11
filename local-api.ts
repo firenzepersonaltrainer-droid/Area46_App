@@ -1584,10 +1584,10 @@ async function tryLoadConfigFromGoogleDrive() {
     if (driveDb.allenamenti && Array.isArray(driveDb.allenamenti) && driveDb.allenamenti.length > 50) {
       const cloudMissing = driveDb.allenamenti.filter((a: any) => !(a.parametri || "").trim()).length;
       const currentMissing = (db.allenamenti || []).filter((a: any) => !(a.parametri || "").trim()).length;
-      if (cloudMissing <= currentMissing && driveDb.allenamenti.length >= (db.allenamenti || []).length) {
+      if (cloudMissing <= currentMissing) {
         db.allenamenti = driveDb.allenamenti;
       } else {
-        console.log(`🛡️ [AREA46 GUARDIAN] Mantenuta versione allenamenti locale (${(db.allenamenti || []).length} righe) rispetto al cloud (${driveDb.allenamenti.length} righe).`);
+        console.log(`🛡️ [AREA46 GUARDIAN] Mantenuta versione allenamenti locale (${currentMissing} mancanti) rispetto al cloud (${cloudMissing} mancanti).`);
       }
     }
     saveData(db, true);
@@ -2139,26 +2139,6 @@ export async function handleLocalApi(
       res.statusCode = 404;
       res.setHeader("Content-Type", "text/plain");
       return res.end("Audio not found");
-    }
-  }
-
-  if (pathname.startsWith("/audio/") || pathname.startsWith("/app-api/audio/")) {
-    const fileName = path.basename(pathname);
-    let filePath = path.resolve(__dirname, "public", "audio", fileName);
-    if (!fs.existsSync(filePath)) {
-      filePath = path.resolve(__dirname, "dist", "audio", fileName);
-    }
-    if (!fs.existsSync(filePath)) {
-      filePath = path.resolve(process.cwd(), "public", "audio", fileName);
-    }
-    if (fs.existsSync(filePath)) {
-      res.setHeader("Content-Type", "audio/mpeg");
-      res.setHeader("Access-Control-Allow-Origin", "*");
-      res.setHeader("Accept-Ranges", "bytes");
-      const stat = fs.statSync(filePath);
-      res.setHeader("Content-Length", stat.size);
-      const stream = fs.createReadStream(filePath);
-      return stream.pipe(res);
     }
   }
 
