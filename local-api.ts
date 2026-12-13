@@ -22,6 +22,7 @@ import {
   setMemoryStore,
 } from "./server/audio-feedback-repo";
 import { process24hReminders } from "./server/reminder-24h-service";
+import { calcolaScadenzaPacchetto } from "./server/expiry-calculator";
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -5027,9 +5028,11 @@ CALENDARIO E PRENOTAZIONI:
         } else {
           walletOwner.crediti = currentCrediti + creditiEffettivi;
         }
-        const nuovaScadenza = new Date(Date.now() + (pacchetto.giorni_validita || 60) * 86400000)
-          .toISOString()
-          .slice(0, 10);
+        const nuovaScadenza = calcolaScadenzaPacchetto(
+          db,
+          new Date().toISOString().slice(0, 10),
+          pacchetto.giorni_validita || 60
+        ).scadenza;
         if (!walletOwner.data_scadenza_crediti || nuovaScadenza > walletOwner.data_scadenza_crediti) {
           walletOwner.data_scadenza_crediti = nuovaScadenza;
         }
@@ -5194,9 +5197,11 @@ CALENDARIO E PRENOTAZIONI:
             } else {
               walletOwner.crediti = currentCrediti + creditiEffettivi;
             }
-            const nuovaScadenza = new Date(Date.now() + (pacchetto.giorni_validita || 60) * 86400000)
-              .toISOString()
-              .slice(0, 10);
+            const nuovaScadenza = calcolaScadenzaPacchetto(
+              db,
+              new Date().toISOString().slice(0, 10),
+              pacchetto.giorni_validita || 60
+            ).scadenza;
             if (!walletOwner.data_scadenza_crediti || nuovaScadenza > walletOwner.data_scadenza_crediti) {
               walletOwner.data_scadenza_crediti = nuovaScadenza;
             }
@@ -5415,9 +5420,10 @@ Contatta l'atleta o invia un link di pagamento per regolarizzare la quota.
           walletOwner.data_scadenza_crediti = parsedBody.data_scadenza_crediti;
         } else if (parsedBody.giorni_validita || pacchettoTrovato?.giorni_validita) {
           const days = Number(parsedBody.giorni_validita || pacchettoTrovato?.giorni_validita);
-          const nuovaScadenza = new Date(Date.now() + days * 86400000)
-            .toISOString()
-            .slice(0, 10);
+          const inizioCarnet = String(
+            parsedBody.data_inizio || parsedBody.data_pagamento || new Date().toISOString()
+          ).slice(0, 10);
+          const nuovaScadenza = calcolaScadenzaPacchetto(db, inizioCarnet, days).scadenza;
           if (!walletOwner.data_scadenza_crediti || nuovaScadenza > walletOwner.data_scadenza_crediti) {
             walletOwner.data_scadenza_crediti = nuovaScadenza;
           }
@@ -5546,9 +5552,11 @@ Contatta l'atleta o invia un link di pagamento per regolarizzare la quota.
         } else {
           walletOwner.crediti = currentCrediti + creditiEffettivi;
         }
-        const nuovaScadenza = new Date(Date.now() + pacchetto.giorni_validita * 86400000)
-          .toISOString()
-          .slice(0, 10);
+        const nuovaScadenza = calcolaScadenzaPacchetto(
+          db,
+          new Date().toISOString().slice(0, 10),
+          pacchetto.giorni_validita
+        ).scadenza;
         if (!walletOwner.data_scadenza_crediti || nuovaScadenza > walletOwner.data_scadenza_crediti) {
           walletOwner.data_scadenza_crediti = nuovaScadenza;
         }
@@ -5660,7 +5668,7 @@ Contatta l'atleta o invia un link di pagamento per regolarizzare la quota.
 
         const pack = (db.tariffario_pacchetti || []).find((p: any) => p.id === tx.id_pacchetto);
         const giorni = pack?.giorni_validita || 60;
-        const nuovaScadenza = new Date(Date.now() + giorni * 86400000).toISOString().slice(0, 10);
+        const nuovaScadenza = calcolaScadenzaPacchetto(db, new Date().toISOString().slice(0, 10), giorni).scadenza;
         if (!walletOwner.data_scadenza_crediti || nuovaScadenza > walletOwner.data_scadenza_crediti) {
           walletOwner.data_scadenza_crediti = nuovaScadenza;
         }
