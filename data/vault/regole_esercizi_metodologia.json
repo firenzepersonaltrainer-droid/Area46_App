@@ -1678,6 +1678,7 @@
       "modalita_prescrizione_predefinita": "RIPETIZIONI_MONOLATERALI_RBS",
       "vincolo_notazione": "OBBLIGATORIO_PIU",
       "note_obbligatorie": [],
+      "regola_recupero": "Esercizio di potenza che richiede freschezza: prescrivere sempre RBS (Rest Between Sides) anziché recupero a fine serie (es. 4x8+8 RBS 60\")",
       "divieti_tassativi": [],
       "didattica_primo_utilizzo": null
     },

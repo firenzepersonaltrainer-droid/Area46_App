@@ -195,7 +195,7 @@ C4_A = [
     ("1b", 74,  "Side move", "3x40\"", "", "jump set"),
     ("2",  127, "COMBO: Landmine clean ALT. SCRD T/GO", "4x6", '60"', "RPE 8"),
     ("3a", 23,  "Coiled Cable ROW", "4x10+10", "", "jump set | RPE 8"),
-    ("3b", 84,  "Kneeling Transition over head press", "4x8+8", '60"', "jump set | RPE 8"),
+    ("3b", 84,  "Kneeling Transition over head press", "4x8+8", 'RBS 60"', "jump set | RPE 8"),
     ("4a", 201, "Step Up esplosivo alternato", "3x10", "", "circuito (3 round)"),
     ("4b", 231, "Banded hoock", "3x10+10", "", "circuito (3 round)"),
     ("4c", 2,   "skierg pagaia mono", '3x30"+30"', '60"', "circuito (3 round)")
@@ -204,7 +204,7 @@ C4_A = [
 C4_B = [
     ("1a", 31,  "Cobra to Down dog", "3x8", "", "jump set"),
     ("1b", 147, "Hurdle Step", "3x10+10", '45"', "jump set"),
-    ("2a", 188, "Kettlebell Snatch", "4x6+6", 'RBS 60"', "RPE 8"),
+    ("2a", 188, "Kettlebell Snatch", "4x6+6", 'RBS 45"', "RPE 8"),
     ("2b", 119, "Super Mario Jump", "4x6+6", 'RBS 60"', "jump set | RPE 8"),
     ("3a", 77,  "Coiled Punch iso.", "4x8+8", "", "jump set | RPE 8"),
     ("3b", 192, "Endless rope kneeling pull", '4x20"', '45"', "jump set"),
