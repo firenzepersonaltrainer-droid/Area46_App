@@ -243,7 +243,7 @@ C5_A_25 = [
     ("3b", 193, "Endless rope Half kneeling lateral pull", '3x20"+20"', '60"', "jump set | RPE 8"),
     ("4",  135, "Salto alfiere", '3 X 60"', '30/60”', "Dal momento che è un esercizio di impatto e affrontato per la prima volta, viene richiesto un lavoro preventivo di studio progressivo fino a realizzare il movimento intero e proseguito. Recupero 30/60” in base al livello di intensità raggiunto. Non eseguirlo come nel video: lavora alla tua postazione utilizzando 3 coni, chiedi al coach come."),
     ("5a", 96,  "coiled Ax Sit up", "3x8+8", "", "jump set"),
-    ("5b", 3,   "skierg pagaia basso", '3x30"+30"', '60"', "jump set | Per questo esercizio non c’è un video dimostrativo: chiedi al coach.")
+    ("5b", 246, "skierg pagaia basso", '3x30"+30"', '60"', "jump set | Per questo esercizio non c’è un video dimostrativo: chiedi al coach.")
 ]
 
 C5_A_27 = [
@@ -253,7 +253,7 @@ C5_A_27 = [
     ("3a", 52,  "Dumbell Jerk", "3x6+6", "", "jump set | RPE 8"),
     ("3b", 193, "Endless rope Half kneeling lateral pull", '3x20"+20"', '60"', "jump set | RPE 8"),
     ("4a", 135, "Salto alfiere", '3 X 50"', "", "jump set"),
-    ("4b", 3,   "skierg pagaia basso", '3x30"+30"', '60"', "jump set | Per questo esercizio non c’è un video dimostrativo: chiedi al coach."),
+    ("4b", 246, "skierg pagaia basso", '3x30"+30"', '60"', "jump set | Per questo esercizio non c’è un video dimostrativo: chiedi al coach."),
     ("5",  96,  "coiled Ax Sit up", "3x8+8", '45"', "")
 ]
 

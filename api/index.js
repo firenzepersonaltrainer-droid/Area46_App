@@ -14499,6 +14499,17 @@ var demo_data_default = {
       link_video: "https://personaltrainer.firenze.it/2026/11/18/doms-acido-lattico-dove-stai-sbagliando-verita-scientifica/",
       immagine: "/images/featured_doms_acido_lattico_16x9.jpg",
       data_pubblicazione: "2026-11-18"
+    },
+    {
+      id: 246,
+      id_esercizio: "246",
+      nome_reale: "skierg pagaia basso",
+      attrezzo: "skierg",
+      pattern_biomeccanico: "stabilizzazione anca e core in pattern biomeccanico funzonale",
+      ruolo: "engine",
+      tag_biomeccanici: "stabilizzazione anca e core in pattern biomeccanico funzonale \u2022 Warm Up, Attivazione Core, Multi-planare, Connessione Controlaterale, Catena Cinetica Chiusa, Catene Crociate, Metcon, Potenza Anaerobica",
+      link_video: null,
+      data_pubblicazione: null
     }
   ],
   livelli: [
@@ -25948,7 +25959,7 @@ var demo_data_default = {
       settimana: "Ciclo 5",
       giorno: "25 allenamento A",
       sequenza: "5b",
-      id_esercizio: "003",
+      id_esercizio: "246",
       nome_esercizio: "skierg pagaia basso",
       parametri: '3x30"+30"',
       recupero: '60"',
@@ -26203,7 +26214,7 @@ var demo_data_default = {
       settimana: "Ciclo 5",
       giorno: "27 allenamento A",
       sequenza: "5b",
-      id_esercizio: "003",
+      id_esercizio: "246",
       nome_esercizio: "skierg pagaia basso",
       parametri: '3x30"+30"',
       recupero: '60"',
@@ -26458,7 +26469,7 @@ var demo_data_default = {
       settimana: "Ciclo 5",
       giorno: "29 allenamento A",
       sequenza: "5b",
-      id_esercizio: "003",
+      id_esercizio: "246",
       nome_esercizio: "skierg pagaia basso",
       parametri: '3x30"+30"',
       recupero: '60"',

@@ -1773,6 +1773,19 @@
       "divieti_tassativi": [],
       "didattica_primo_utilizzo": null
     },
+    "246": {
+      "id": "246",
+      "nome": "skierg pagaia basso",
+      "attrezzo": "skierg",
+      "categoria": "engine e benchmark",
+      "pattern": "stabilizzazione anca e core in pattern biomeccanico funzonale",
+      "ruolo": "engine",
+      "modalita_prescrizione_predefinita": "RIPETIZIONI_BILATERALI",
+      "vincolo_notazione": "STANDARD",
+      "note_obbligatorie": [],
+      "divieti_tassativi": ["NON alternato: monolaterale come skierg pagaia mono (cavo in basso con carrucola, barra tirata orizzontalmente)"],
+      "didattica_primo_utilizzo": null
+    },
     "003": {
       "id": "003",
       "nome": "skierg pagaia alternato",
