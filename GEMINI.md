@@ -84,3 +84,8 @@ Regole Tassative:
    - *Modalità Guida Vocale Attiva:* Attivata solo su decisione sovrana di Stefano Tronconi. Consiste in un Modulo Ibrido di 2 allenamenti consecutivi guidati a voce maschile profonda, calma e calda (1° allenamento: l'Ascolto e de-tensione; 2° allenamento: l'Apprendimento e facilità naturale), seguito da allenamenti canonici per completare il ciclo a 2 settimane (6 sedute totali).
    - *Protocolli Respiratori Ufficiali:* Sospiro Fisiologico (video guida YouTube `https://youtube.com/shorts/csiYmecr5Mk`), Box Breathing (4-4-4-4) e Respirazione Decompressiva 3D Toraco-Pelvica (1:2) a fine seduta.
    - *Cockpit Coach:* Scheda individuale per ciascun atleta con sintesi rapida AI di 2 righe sul vissuto emotivo e ascolto istantaneo dell'audio originale con un tap. Nessun feedback automatico all'atleta senza approvazione esplicita del Coach.
+
+24. **MODIFICA ALLENAMENTI: SCRIPT UNICO, MAI A MANO (REGOLA 14/12/2026)**:
+   - Gli allenamenti vivono in PIÙ copie: `demo-data.json`, `api/index.js` (bundle), `data/vault/5_metodologia_allenamenti_cicli.json` e il **master su Google Drive** (che in produzione ha la precedenza). Modificarne solo alcune fa vedere all'atleta i valori vecchi.
+   - Ogni modifica a parametri/recupero/note di un esercizio DEVE passare da: `npm run aggiorna-allenamento -- --ciclo "Ciclo 4" --esercizio "<nome>" --campo parametri --da "4x8+8" --a "4x6+6" --drive` (prima `npm run backup`; `--dry` per anteprima). Lo script aggiorna tutte le copie, le rilegge una per una e fallisce se una non coincide.
+   - Mai dichiarare completata una modifica se lo script non chiude con "TUTTE LE COPIE COERENTI". Dopo: `git push`. Lo script generatore `genera_e_applica_ciclo_N.py` va allineato a mano.

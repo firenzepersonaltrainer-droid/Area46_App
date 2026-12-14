@@ -14,6 +14,7 @@
     "verify": "node scripts/backup_manager.mjs verify",
     "reminders:check": "node scripts/check_reminders_24h.mjs",
     "guardian": "node scripts/guardian_methodology_pro.mjs",
+    "aggiorna-allenamento": "node scripts/aggiorna_allenamento.mjs",
     "vault:split": "node scripts/backup_manager.mjs split",
     "vault:merge": "node scripts/backup_manager.mjs merge",
     "dev:sandbox": "AREA46_MODE=sandbox vite",
