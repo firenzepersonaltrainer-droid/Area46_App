@@ -67,7 +67,7 @@
       "stato": "sviluppo verticale e trazione spiralizzata (Dumbell Jerk, Endless rope half kneeling pull, Skierg pagaia alternato)"
     }
   },
-  "totale_esercizi_catalogo": 164,
+  "totale_esercizi_catalogo": 165,
   "esercizi_utilizzati": 118,
   "esercizi": [
     {
@@ -983,6 +983,16 @@
     {
       "id": "3",
       "nome": "skierg pagaia alternato",
+      "attrezzo": "skierg",
+      "pattern": "stabilizzazione anca e core in pattern biomeccanico funzonale",
+      "ruolo": "engine",
+      "categoria": "engine e benchmark",
+      "last_cycle_used": null,
+      "usage_count": 0
+    },
+    {
+      "id": "246",
+      "nome": "skierg pagaia basso",
       "attrezzo": "skierg",
       "pattern": "stabilizzazione anca e core in pattern biomeccanico funzonale",
       "ruolo": "engine",

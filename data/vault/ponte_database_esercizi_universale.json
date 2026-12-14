@@ -2,7 +2,7 @@
   "versione": "2.0.0",
   "descrizione": "Ponte Bidirezionale Database Esercizi Universale (Area46 Lab <-> PT-Coach AI / Socrates)",
   "data_generazione": "2026-11-05",
-  "totale_esercizi_pro": 164,
+  "totale_esercizi_pro": 165,
   "totale_consolidati_precedenti": 124,
   "esercizi": {
     "043": {
@@ -2875,6 +2875,22 @@
         "Level 2",
         "Advanced"
       ]
+    },
+    "246": {
+      "id": "246",
+      "nome": "skierg pagaia basso",
+      "categoria": "warm up e mobilità",
+      "ruolo": "accessorio",
+      "id_propedeutica": null,
+      "nome_propedeutica": null,
+      "id_target": null,
+      "nome_target": null,
+      "id_complementare": null,
+      "nome_complementare": null,
+      "id_alternativa_scalata": null,
+      "nome_alternativa_scalata": null,
+      "consolidato_da_livelli_precedenti": false,
+      "livelli_storici": []
     }
   },
   "propedeutiche": [
