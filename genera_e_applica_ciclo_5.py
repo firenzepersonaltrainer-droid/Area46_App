@@ -238,31 +238,31 @@ C4_B = [
 C5_A_25 = [
     ("1a", 22,  "Coiled Cable Punch", '3x40"+40"', "", "jump set"),
     ("1b", 82,  "Dumbbell biker's squat", "3 X 12+12", "", "jump set | usare un manubrio di peso adeguato al riscaldamento"),
-    ("2",  129, "COMBO: Landmine Clean & Jerk High hand switch T/GO", "4x10", 'RBS 75"', "RPE 8.5 | fare un corretto avvicinamento"),
-    ("3a", 52,  "Dumbell Jerk", "4x6+6", "", "jump set | RPE 8"),
-    ("3b", 193, "Endless rope Half kneeling lateral pull", '4x20"+20"', '60"', "jump set | RPE 8"),
-    ("4",  135, "Salto alfiere", '3 X 60"', "", "Dal momento che è un esercizio di impatto e affrontato per la prima volta, viene richiesto un lavoro preventivo di studio progressivo fino a realizzare il movimento intero e proseguito."),
+    ("2",  129, "COMBO: Landmine Clean & Jerk High hand switch T/GO", "3x10", 'RBS 75"', "RPE 8.5 | fare un corretto avvicinamento"),
+    ("3a", 52,  "Dumbell Jerk", "3x6+6", "", "jump set | RPE 8"),
+    ("3b", 193, "Endless rope Half kneeling lateral pull", '3x20"+20"', '60"', "jump set | RPE 8"),
+    ("4",  135, "Salto alfiere", '3 X 60"', '30/60”', "Dal momento che è un esercizio di impatto e affrontato per la prima volta, viene richiesto un lavoro preventivo di studio progressivo fino a realizzare il movimento intero e proseguito. Recupero 30/60” in base al livello di intensità raggiunto. Non eseguirlo come nel video: lavora alla tua postazione utilizzando 3 coni, chiedi al coach come."),
     ("5a", 96,  "coiled Ax Sit up", "3x8+8", "", "jump set"),
-    ("5b", 3,   "skierg pagaia alternato", '3x30"+30"', '60"', "jump set")
+    ("5b", 3,   "skierg pagaia basso", '3x30"+30"', '60"', "jump set | Per questo esercizio non c’è un video dimostrativo: chiedi al coach.")
 ]
 
 C5_A_27 = [
     ("1a", 22,  "Coiled Cable Punch", '3x40"+40"', "", "jump set"),
     ("1b", 82,  "Dumbbell biker's squat", "3 X 12", "", "jump set | usare un manubrio di peso adeguato al riscaldamento (alternato)"),
-    ("2",  129, "COMBO: Landmine Clean & Jerk High hand switch T/GO", "4x10", 'RBS 75"', "RPE 8.5 | fare un corretto avvicinamento"),
-    ("3a", 52,  "Dumbell Jerk", "4x6+6", "", "jump set | RPE 8"),
-    ("3b", 193, "Endless rope Half kneeling lateral pull", '4x20"+20"', '60"', "jump set | RPE 8"),
+    ("2",  129, "COMBO: Landmine Clean & Jerk High hand switch T/GO", "3x10", 'RBS 75"', "RPE 8.5 | fare un corretto avvicinamento"),
+    ("3a", 52,  "Dumbell Jerk", "3x6+6", "", "jump set | RPE 8"),
+    ("3b", 193, "Endless rope Half kneeling lateral pull", '3x20"+20"', '60"', "jump set | RPE 8"),
     ("4a", 135, "Salto alfiere", '3 X 50"', "", "jump set"),
-    ("4b", 3,   "skierg pagaia alternato", '3x30"+30"', '60"', "jump set"),
+    ("4b", 3,   "skierg pagaia basso", '3x30"+30"', '60"', "jump set | Per questo esercizio non c’è un video dimostrativo: chiedi al coach."),
     ("5",  96,  "coiled Ax Sit up", "3x8+8", '45"', "")
 ]
 
 C5_A_29 = [
     ("1a", 22,  "Coiled Cable Punch", '3x40"+40"', "", "jump set"),
     ("1b", 82,  "Dumbbell biker's squat", "3 X 12", "", "jump set | usare un manubrio di peso adeguato al riscaldamento (alternato)"),
-    ("2",  129, "COMBO: Landmine Clean & Jerk High hand switch T/GO", "4x10", 'RBS 75"', "RPE 8.5 | fare un corretto avvicinamento"),
-    ("3a", 52,  "Dumbell Jerk", "4x6+6", "", "jump set | RPE 8"),
-    ("3b", 193, "Endless rope Half kneeling lateral pull", '4x20"+20"', '60"', "jump set | RPE 8"),
+    ("2",  129, "COMBO: Landmine Clean & Jerk High hand switch T/GO", "3x10", 'RBS 75"', "RPE 8.5 | fare un corretto avvicinamento"),
+    ("3a", 52,  "Dumbell Jerk", "3x6+6", "", "jump set | RPE 8"),
+    ("3b", 193, "Endless rope Half kneeling lateral pull", '3x20"+20"', '60"', "jump set | RPE 8"),
     ("4a", 135, "Salto alfiere", '3 X 45"', "", "circuito (3 round)"),
     ("4b", 96,  "coiled Ax Sit up", "3x8+8", "", "circuito (3 round)"),
     ("4c", 3,   "skierg pagaia alternato", '3x30"+30"', '60"', "circuito (3 round)")
